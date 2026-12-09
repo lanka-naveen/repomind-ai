@@ -27,7 +27,7 @@
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 92px;
+      padding-bottom: 104px;
     }
 
     body::before {
@@ -68,7 +68,7 @@
 
     .container {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 14px;
       position: relative;
@@ -138,25 +138,25 @@
 
     .alien-modes {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       width: 100%;
     }
 
     @media (min-width: 768px) {
       .container { padding: 22px 20px; }
-      .alien-modes { width: auto; }
+      .alien-modes { width: auto; max-width: 740px; }
     }
 
     .alien-pill {
-      flex: 1 1 auto;
+      flex: 0 1 auto;
       text-align: center;
-      padding: 8px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
       border: 1px solid rgba(148, 163, 184, 0.28);
       background: rgba(15, 23, 42, 0.9);
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -184,12 +184,12 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      flex: 1 1 240px;
+      flex: 1 1 250px;
     }
 
     .alien-svg-wrap {
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       flex-shrink: 0;
       border-radius: 14px;
       background: rgba(5, 10, 18, 0.85);
@@ -209,16 +209,43 @@
       margin-top: 2px;
     }
 
-    .hopper-badge {
+    .crew-strip {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(7, 13, 24, 0.9);
+      flex-wrap: wrap;
+    }
+
+    .crew-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(7, 13, 24, 0.92);
       border: 1px solid rgba(0, 245, 212, 0.35);
       border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.78rem;
+      padding: 6px 10px;
+      font-size: 0.74rem;
       color: var(--omni-cyan);
+    }
+
+    .bean-dancer {
+      transform-origin: center bottom;
+      animation: beanBoogie 0.75s ease-in-out infinite;
+    }
+
+    .bean-arms {
+      transform-origin: center 42px;
+      animation: beanWave 0.75s ease-in-out infinite alternate;
+    }
+
+    @keyframes beanBoogie {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-4px) rotate(3deg); }
+    }
+
+    @keyframes beanWave {
+      from { transform: rotate(-18deg); }
+      to { transform: rotate(22deg); }
     }
 
     .grid {
@@ -446,29 +473,31 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 64px;
-      background: linear-gradient(180deg, rgba(8, 14, 26, 0.94), #04070d);
+      height: 70px;
+      background: linear-gradient(180deg, rgba(8, 14, 26, 0.95), #04070d);
       border-top: 2px dashed rgba(255, 183, 3, 0.45);
       z-index: 20;
       overflow: hidden;
       display: flex;
       align-items: center;
       padding: 0 12px;
+      gap: 10px;
     }
 
     .chase-status {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--chase-amber);
       font-weight: 700;
       z-index: 3;
       background: rgba(6, 10, 18, 0.95);
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid rgba(255, 183, 3, 0.4);
-      max-width: 100%;
+      max-width: 220px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .tom-actor, .jerry-actor, .dust-cloud {
@@ -506,20 +535,20 @@
     }
 
     @keyframes tomRunTrack {
-      0% { left: 18%; transform: translateY(0); }
-      50% { left: 52%; transform: translateY(-6px); }
+      0% { left: 22%; transform: translateY(0); }
+      50% { left: 54%; transform: translateY(-6px); }
       100% { left: 84%; transform: translateY(0); }
     }
 
     @keyframes jerryRunTrack {
-      0% { left: 28%; transform: translateY(-3px); }
-      50% { left: 62%; transform: translateY(0); }
+      0% { left: 31%; transform: translateY(-3px); }
+      50% { left: 63%; transform: translateY(0); }
       100% { left: 92%; transform: translateY(-3px); }
     }
 
     @keyframes dustTrail {
-      0% { opacity: 0.85; left: 24%; transform: scale(0.7); }
-      100% { opacity: 0; left: 16%; transform: scale(1.6) translateY(-8px); }
+      0% { opacity: 0.85; left: 28%; transform: scale(0.7); }
+      100% { opacity: 0; left: 20%; transform: scale(1.6) translateY(-8px); }
     }
 
     @keyframes legSwingA {
@@ -561,7 +590,7 @@
   <div class="container">
     <header>
       <div class="brand">
-        <button class="omnitrix-btn" id="omniDial" title="Click to transform Alien Form!">
+        <button class="omnitrix-btn" id="omniDial" title="Click to cycle all 10 Ben 10 Aliens!">
           <svg width="34" height="34" viewBox="0 0 100 100">
             <circle cx="50" cy="50" r="44" fill="#09131c" stroke="#39ff14" stroke-width="6"/>
             <polygon points="22,18 78,18 50,50" fill="#39ff14"/>
@@ -570,14 +599,21 @@
         </button>
         <div class="brand-title">
           <h1>RepoMind AI</h1>
-          <p id="alienSubtitle">Omnitrix Cinema Edition • Active Alien: XLR8 (Ultra-Fast Ingest)</p>
+          <p id="alienSubtitle">Omnitrix 10-Alien Cinema Edition • Active Alien: Heatblast</p>
         </div>
       </div>
 
-      <div class="alien-modes">
-        <div class="alien-pill active" data-mode="0">⚡ XLR8 • Ingest</div>
-        <div class="alien-pill" data-mode="1">🧠 Grey Matter • Query</div>
-        <div class="alien-pill" data-mode="2">🦗 Grasshopper • Review</div>
+      <div class="alien-modes" id="alienPills">
+        <div class="alien-pill active" data-mode="0">🔥 Heatblast</div>
+        <div class="alien-pill" data-mode="1">🐾 Wildmutt</div>
+        <div class="alien-pill" data-mode="2">💎 Diamondhead</div>
+        <div class="alien-pill" data-mode="3">⚡ XLR8</div>
+        <div class="alien-pill" data-mode="4">🧠 Grey Matter</div>
+        <div class="alien-pill" data-mode="5">💪 Four Arms</div>
+        <div class="alien-pill" data-mode="6">🪲 Stinkfly</div>
+        <div class="alien-pill" data-mode="7">🐟 Ripjaws</div>
+        <div class="alien-pill" data-mode="8">⚙️ Upgrade</div>
+        <div class="alien-pill" data-mode="9">👻 Ghostfreak</div>
       </div>
     </header>
 
@@ -585,22 +621,66 @@
       <div class="alien-character-box">
         <div class="alien-svg-wrap" id="alienArtwork"></div>
         <div class="alien-meta">
-          <h3 id="alienTitle">XLR8 — Kineceleran Speedster</h3>
-          <p id="alienDesc">Blazing fast repository fetch, chunking & persistent vector indexing.</p>
+          <h3 id="alienTitle">Heatblast — Pyronite</h3>
+          <p id="alienDesc">Ignites deep architectural insights across repository files.</p>
         </div>
       </div>
 
-      <div class="hopper-badge">
-        <svg width="38" height="32" viewBox="0 0 120 95">
-          <path d="M36 62 L14 86 L34 88" stroke="#39ff14" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <path d="M68 62 L98 86 L76 89" stroke="#39ff14" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <ellipse cx="56" cy="52" rx="28" ry="14" fill="#22c55e" stroke="#052e16" stroke-width="3"/>
-          <circle cx="82" cy="36" r="14" fill="#4ade80" stroke="#052e16" stroke-width="3"/>
-          <circle cx="87" cy="32" r="4.5" fill="#00f5d4"/>
-        </svg>
-        <div>
-          <div style="font-weight:700;">Grasshopper Bug-Scout</div>
-          <div id="hopperStatus" style="font-size:0.72rem;color:#94a3b8;">Leaping across code chunks</div>
+      <div class="crew-strip">
+        <div class="crew-badge" title="Toy Story — Woody">
+          <svg width="34" height="38" viewBox="0 0 90 100">
+            <ellipse cx="45" cy="20" rx="28" ry="8" fill="#b45309" stroke="#451a03" stroke-width="2.5"/>
+            <path d="M26 18 Q45 4 64 18 Z" fill="#d97706" stroke="#451a03" stroke-width="2.5"/>
+            <circle cx="45" cy="36" r="14" fill="#fde68a" stroke="#451a03" stroke-width="2.5"/>
+            <circle cx="40" cy="34" r="2.2" fill="#1e293b"/>
+            <circle cx="50" cy="34" r="2.2" fill="#1e293b"/>
+            <path d="M40 41 Q45 45 50 41" stroke="#7c2d12" stroke-width="2" fill="none"/>
+            <rect x="27" y="50" width="36" height="32" rx="6" fill="#ef4444" stroke="#450a0a" stroke-width="2.5"/>
+            <polygon points="45,56 47,61 52,61 48,64 50,69 45,66 40,69 42,64 38,61 43,61" fill="#facc15"/>
+          </svg>
+          <div>
+            <div style="font-weight:700;color:#fde047;">Woody</div>
+            <div style="font-size:0.68rem;color:#94a3b8;">Toy Story Sheriff</div>
+          </div>
+        </div>
+
+        <div class="crew-badge" title="Toy Story — Buzz Lightyear">
+          <svg width="36" height="38" viewBox="0 0 100 100">
+            <polygon points="10,64 26,48 26,74" fill="#22c55e" stroke="#052e16" stroke-width="2"/>
+            <polygon points="90,64 74,48 74,74" fill="#a855f7" stroke="#3b0764" stroke-width="2"/>
+            <circle cx="50" cy="30" r="16" fill="#e0f2fe" stroke="#9333ea" stroke-width="3"/>
+            <circle cx="45" cy="29" r="2.2" fill="#0f172a"/>
+            <circle cx="55" cy="29" r="2.2" fill="#0f172a"/>
+            <rect x="30" y="46" width="40" height="34" rx="8" fill="#f8fafc" stroke="#16a34a" stroke-width="3"/>
+            <circle cx="42" cy="56" r="3" fill="#ef4444"/>
+            <circle cx="50" cy="56" r="3" fill="#22c55e"/>
+            <circle cx="58" cy="56" r="3" fill="#3b82f6"/>
+          </svg>
+          <div>
+            <div style="font-weight:700;color:#c084fc;">Buzz</div>
+            <div style="font-size:0.68rem;color:#94a3b8;">Space Ranger</div>
+          </div>
+        </div>
+
+        <div class="crew-badge" title="Mr. Bean Dancing">
+          <svg class="bean-dancer" width="36" height="42" viewBox="0 0 90 105">
+            <g class="bean-arms">
+              <line x1="28" y1="48" x2="10" y2="30" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+              <line x1="62" y1="48" x2="80" y2="28" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <rect x="28" y="42" width="34" height="34" rx="6" fill="#78350f" stroke="#451a03" stroke-width="2.5"/>
+            <polygon points="45,44 41,54 45,66 49,54" fill="#dc2626"/>
+            <rect x="32" y="14" width="26" height="28" rx="9" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.5"/>
+            <circle cx="40" cy="25" r="2.5" fill="#0f172a"/>
+            <circle cx="50" cy="25" r="2.5" fill="#0f172a"/>
+            <path d="M39 34 Q45 38 51 34" stroke="#7c2d12" stroke-width="2" fill="none"/>
+            <rect x="32" y="76" width="9" height="22" rx="3" fill="#451a03"/>
+            <rect x="49" y="76" width="9" height="22" rx="3" fill="#451a03"/>
+          </svg>
+          <div>
+            <div style="font-weight:700;color:#fbbf24;">Mr. Bean</div>
+            <div id="hopperStatus" style="font-size:0.68rem;color:#94a3b8;">Dancing on beat!</div>
+          </div>
         </div>
       </div>
     </div>
@@ -664,21 +744,29 @@
     <div class="chase-status" id="chaseStatus">🎬 Tom &amp; Jerry ready on set!</div>
     <div class="dust-cloud">💨</div>
 
-    <div class="tom-actor" style="left: 18%;">
-      <svg width="54" height="44" viewBox="0 0 140 110">
+    <div class="tom-actor" style="left: 22%;">
+      <svg width="56" height="46" viewBox="0 0 140 110">
         <ellipse cx="48" cy="70" rx="26" ry="18" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
         <circle cx="84" cy="54" r="22" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
-        <polygon points="68,36 64,14 80,32" fill="#64748b" stroke="#1e293b" stroke-width="2.5"/>
-        <polygon points="92,33 102,14 104,36" fill="#64748b" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="77" cy="49" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+        <circle cx="78" cy="49" r="2.5" fill="#0f172a"/>
+        <circle cx="91" cy="49" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+        <circle cx="92" cy="49" r="2.5" fill="#0f172a"/>
+        <polygon points="68,35 64,13 80,31" fill="#64748b" stroke="#1e293b" stroke-width="2.5"/>
+        <polygon points="92,32 102,13 104,35" fill="#64748b" stroke="#1e293b" stroke-width="2.5"/>
         <rect class="leg-a" x="34" y="84" width="8" height="16" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
         <rect class="leg-b" x="56" y="84" width="8" height="16" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
       </svg>
     </div>
 
-    <div class="jerry-actor" style="left: 27%;">
-      <svg width="40" height="34" viewBox="0 0 110 90">
+    <div class="jerry-actor" style="left: 31%;">
+      <svg width="42" height="36" viewBox="0 0 110 90">
         <ellipse cx="42" cy="58" rx="18" ry="13" fill="#a16207" stroke="#451a03" stroke-width="2.5"/>
         <circle cx="66" cy="46" r="15" fill="#a16207" stroke="#451a03" stroke-width="2.5"/>
+        <circle cx="61" cy="42" r="3.8" fill="#ffffff" stroke="#451a03" stroke-width="1.2"/>
+        <circle cx="62" cy="42" r="1.8" fill="#1c1917"/>
+        <circle cx="71" cy="42" r="3.8" fill="#ffffff" stroke="#451a03" stroke-width="1.2"/>
+        <circle cx="72" cy="42" r="1.8" fill="#1c1917"/>
         <rect class="leg-b" x="32" y="68" width="6" height="11" rx="3" fill="#a16207" stroke="#451a03" stroke-width="2"/>
         <rect class="leg-a" x="48" y="68" width="6" height="11" rx="3" fill="#a16207" stroke="#451a03" stroke-width="2"/>
       </svg>
@@ -706,10 +794,41 @@
 
     const alienForms = [
       {
-        subtitle: "Omnitrix Cinema Edition • Active Alien: XLR8 (Ultra-Fast Ingest)",
+        subtitle: "Omnitrix 10-Alien Edition • Active Alien: Heatblast (1/10)",
+        title: "Heatblast — Pyronite",
+        desc: "Blazing architecture breakdowns and high-heat code synthesis.",
+        svg: `<svg width="54" height="54" viewBox="0 0 120 120">
+          <polygon points="60,12 76,34 68,54 52,54 44,34" fill="#f97316" stroke="#7c2d12" stroke-width="3"/>
+          <circle cx="60" cy="72" r="22" fill="#dc2626" stroke="#450a0a" stroke-width="3"/>
+          <circle cx="53" cy="69" r="3.5" fill="#fef08a"/>
+          <circle cx="67" cy="69" r="3.5" fill="#fef08a"/>
+        </svg>`
+      },
+      {
+        subtitle: "Omnitrix 10-Alien Edition • Active Alien: Wildmutt (2/10)",
+        title: "Wildmutt — Vulpimancer",
+        desc: "Tracks hidden edge cases and raw structural patterns.",
+        svg: `<svg width="54" height="54" viewBox="0 0 120 120">
+          <ellipse cx="60" cy="66" rx="34" ry="22" fill="#ea580c" stroke="#431407" stroke-width="3"/>
+          <polygon points="34,50 28,28 48,44" fill="#ea580c" stroke="#431407" stroke-width="2.5"/>
+          <polygon points="86,50 92,28 72,44" fill="#ea580c" stroke="#431407" stroke-width="2.5"/>
+          <path d="M44 74 L76 74" stroke="#fef3c7" stroke-width="3" stroke-dasharray="5 4"/>
+        </svg>`
+      },
+      {
+        subtitle: "Omnitrix 10-Alien Edition • Active Alien: Diamondhead (3/10)",
+        title: "Diamondhead — Petrosapien",
+        desc: "Crystal-clear modular diagrams and rock-solid system structure.",
+        svg: `<svg width="54" height="54" viewBox="0 0 120 120">
+          <polygon points="60,14 86,44 76,96 44,96 34,44" fill="#10b981" stroke="#064e3b" stroke-width="3"/>
+          <polygon points="60,24 74,44 60,60 46,44" fill="#6ee7b7"/>
+        </svg>`
+      },
+      {
+        subtitle: "Omnitrix 10-Alien Edition • Active Alien: XLR8 (4/10)",
         title: "XLR8 — Kineceleran Speedster",
         desc: "Blazing fast repository fetch, chunking & persistent vector indexing.",
-        svg: `<svg width="52" height="52" viewBox="0 0 120 120">
+        svg: `<svg width="54" height="54" viewBox="0 0 120 120">
           <path d="M22 44 L44 26 L76 26 L92 48 L72 64 L40 60 Z" fill="#0ea5e9" stroke="#082f49" stroke-width="3"/>
           <rect x="62" y="38" width="26" height="10" rx="4" fill="#39ff14"/>
           <path d="M46 64 L32 96 L52 98" stroke="#0284c7" stroke-width="7" fill="none" stroke-linecap="round"/>
@@ -717,23 +836,71 @@
         </svg>`
       },
       {
-        subtitle: "Omnitrix Cinema Edition • Active Alien: Grey Matter (Deep Q&A)",
+        subtitle: "Omnitrix 10-Alien Edition • Active Alien: Grey Matter (5/10)",
         title: "Grey Matter — Galvan Genius",
         desc: "Architecture diagrams, Q&A & follow-up insights across code chunks.",
-        svg: `<svg width="52" height="52" viewBox="0 0 120 120">
+        svg: `<svg width="54" height="54" viewBox="0 0 120 120">
           <ellipse cx="62" cy="42" rx="34" ry="26" fill="#94a3b8" stroke="#1e293b" stroke-width="3"/>
           <circle cx="76" cy="40" r="8" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
           <ellipse cx="56" cy="76" rx="22" ry="15" fill="#cbd5e1" stroke="#1e293b" stroke-width="3"/>
         </svg>`
       },
       {
-        subtitle: "Omnitrix Cinema Edition • Active Alien: Grasshopper Bug-Hunter",
-        title: "Grasshopper — Agile Bug & Edge-Case Hunter",
-        desc: "Leaps straight to bugs, missing validation, and edge cases.",
-        svg: `<svg width="52" height="52" viewBox="0 0 120 120">
-          <ellipse cx="58" cy="60" rx="30" ry="16" fill="#22c55e" stroke="#052e16" stroke-width="3"/>
-          <circle cx="86" cy="40" r="16" fill="#4ade80" stroke="#052e16" stroke-width="3"/>
-          <circle cx="92" cy="36" r="5" fill="#00f5d4"/>
+        subtitle: "Omnitrix 10-Alien Edition • Active Alien: Four Arms (6/10)",
+        title: "Four Arms — Tetramand",
+        desc: "Heavy-duty multi-module analysis across large codebases.",
+        svg: `<svg width="54" height="54" viewBox="0 0 120 120">
+          <rect x="38" y="32" width="44" height="58" rx="10" fill="#e11d48" stroke="#4c0519" stroke-width="3"/>
+          <circle cx="60" cy="24" r="14" fill="#e11d48" stroke="#4c0519" stroke-width="3"/>
+          <circle cx="55" cy="23" r="2.5" fill="#39ff14"/>
+          <circle cx="65" cy="23" r="2.5" fill="#39ff14"/>
+          <line x1="16" y1="46" x2="38" y2="50" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/>
+          <line x1="82" y1="50" x2="104" y2="46" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/>
+          <line x1="16" y1="68" x2="38" y2="70" stroke="#be123c" stroke-width="7" stroke-linecap="round"/>
+          <line x1="82" y1="70" x2="104" y2="68" stroke="#be123c" stroke-width="7" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        subtitle: "Omnitrix 10-Alien Edition • Active Alien: Stinkfly (7/10)",
+        title: "Stinkfly — Lepidopterran",
+        desc: "Aerial sweep across routes, handlers, and request pipelines.",
+        svg: `<svg width="54" height="54" viewBox="0 0 120 120">
+          <ellipse cx="32" cy="36" rx="20" ry="11" fill="#eab308" stroke="#422006" stroke-width="2.5"/>
+          <ellipse cx="88" cy="36" rx="20" ry="11" fill="#eab308" stroke="#422006" stroke-width="2.5"/>
+          <ellipse cx="60" cy="62" rx="18" ry="26" fill="#65a30d" stroke="#1a2e05" stroke-width="3"/>
+          <circle cx="55" cy="44" r="3" fill="#facc15"/>
+          <circle cx="65" cy="44" r="3" fill="#facc15"/>
+        </svg>`
+      },
+      {
+        subtitle: "Omnitrix 10-Alien Edition • Active Alien: Ripjaws (8/10)",
+        title: "Ripjaws — Piscciss Volann",
+        desc: "Dives deep into data streams, buffers, and state flows.",
+        svg: `<svg width="54" height="54" viewBox="0 0 120 120">
+          <ellipse cx="60" cy="58" rx="32" ry="24" fill="#38bdf8" stroke="#0c4a6e" stroke-width="3"/>
+          <circle cx="48" cy="48" r="4" fill="#fef08a"/>
+          <circle cx="72" cy="48" r="4" fill="#fef08a"/>
+          <path d="M38 68 Q60 84 82 68" stroke="#f8fafc" stroke-width="4" fill="none"/>
+        </svg>`
+      },
+      {
+        subtitle: "Omnitrix 10-Alien Edition • Active Alien: Upgrade (9/10)",
+        title: "Upgrade — Galvanic Mechamorph",
+        desc: "Optimizes architecture flow, refactoring ideas, and clean exports.",
+        svg: `<svg width="54" height="54" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="34" fill="#111827" stroke="#39ff14" stroke-width="3.5"/>
+          <circle cx="60" cy="60" r="14" fill="#39ff14"/>
+          <circle cx="60" cy="60" r="6" fill="#052e16"/>
+        </svg>`
+      },
+      {
+        subtitle: "Omnitrix 10-Alien Edition • Active Alien: Ghostfreak (10/10)",
+        title: "Ghostfreak — Ectonurite",
+        desc: "Slips through tricky logic paths and subtle code bugs.",
+        svg: `<svg width="54" height="54" viewBox="0 0 120 120">
+          <path d="M30 88 L30 44 A30 30 0 0 1 90 44 L90 88 L75 78 L60 88 L45 78 Z" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+          <circle cx="50" cy="48" r="4.5" fill="#1e293b"/>
+          <circle cx="70" cy="48" r="4.5" fill="#1e293b"/>
         </svg>`
       }
     ];
@@ -741,7 +908,7 @@
     let modeIdx = 0;
 
     function setAlienMode(index) {
-      modeIdx = index % alienForms.length;
+      modeIdx = ((index % alienForms.length) + alienForms.length) % alienForms.length;
       const form = alienForms[modeIdx];
       omniDial.classList.remove("transforming");
       transformFlash.classList.remove("active");
@@ -854,7 +1021,7 @@
     }
 
     document.getElementById("ingestBtn").addEventListener("click", async () => {
-      setAlienMode(0);
+      setAlienMode(3);
       const repo_url = document.getElementById("repoUrl").value.trim();
       if (!repo_url) {
         outputBox.innerHTML = "<p>⚠️ Please enter a public GitHub repository URL first.</p>";
@@ -862,7 +1029,7 @@
       }
       diagramCard.style.display = "none";
       followupCard.style.display = "none";
-      startChase("🐱 Tom chasing repo packets!", "🦗 Grasshopper: Indexing chunks...");
+      startChase("🐱 Tom chasing repo packets!", "🕺 Mr. Bean dancing fast!");
       outputBox.innerHTML = "<p>⚡ XLR8 sprinting through repository files...</p>";
       try {
         const res = await fetch("/ingest", {
@@ -877,22 +1044,22 @@
           `<h3>✅ Repository Indexed</h3>` +
           `<p><b>Repo Slug:</b> <code>${escapeHtml(data.repo_slug)}</code></p>` +
           `<p><b>Branch:</b> ${escapeHtml(data.branch)} • <b>Files:</b> ${data.file_count} • <b>Chunks:</b> ${data.chunk_count}</p>`;
-        stopChase("🧀 Jerry saved all chunks!", "🦗 Grasshopper: Index ready");
+        stopChase("🧀 Jerry saved all chunks!", "🕺 Mr. Bean celebrating!");
       } catch (err) {
         outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
-        stopChase("💥 Ingest error!", "🦗 Grasshopper: Check URL", "Error");
+        stopChase("💥 Ingest error!", "🕺 Mr. Bean paused", "Error");
       }
     });
 
     document.getElementById("queryBtn").addEventListener("click", async () => {
-      setAlienMode(1);
+      setAlienMode(4);
       const repo_slug = document.getElementById("repoSlug").value.trim();
       const question = document.getElementById("questionInput").value.trim();
       if (!repo_slug || !question) {
         outputBox.innerHTML = "<p>⚠️ Enter Repo Slug and question first.</p>";
         return;
       }
-      startChase("🐱 Tom & Grey Matter working!", "🦗 Grasshopper: Tracing flow...");
+      startChase("🐱 Tom & Grey Matter working!", "🕺 Mr. Bean groove mode!");
       outputBox.innerHTML = "<p>🧠 Grey Matter building answer, diagram & follow-ups...</p>";
       try {
         const res = await fetch("/query", {
@@ -906,15 +1073,15 @@
         renderDiagram(data.architecture_diagram || "");
         renderFollowups(data.follow_up_qa || []);
         renderCitations(data.sources || []);
-        stopChase("🧀 Ready! Tap Save PDF anytime.", "🦗 Grasshopper: Flow mapped");
+        stopChase("🧀 Ready! Tap Save PDF anytime.", "🕺 Mr. Bean dancing!");
       } catch (err) {
         outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
-        stopChase("💥 Query failed!", "🦗 Grasshopper: Retry", "Error");
+        stopChase("💥 Query failed!", "🕺 Mr. Bean retry", "Error");
       }
     });
 
     document.getElementById("reviewBtn").addEventListener("click", async () => {
-      setAlienMode(2);
+      setAlienMode(9);
       const repo_slug = document.getElementById("repoSlug").value.trim();
       const focus = document.getElementById("focusInput").value.trim() || "bugs, edge cases, security";
       if (!repo_slug) {
@@ -923,8 +1090,8 @@
       }
       diagramCard.style.display = "none";
       followupCard.style.display = "none";
-      startChase("🐱 Tom & Grasshopper hunting bugs!", "🦗 Grasshopper: Scanning code...");
-      outputBox.innerHTML = "<p>🦗 Grasshopper scanning code for bugs & edge cases...</p>";
+      startChase("🐱 Tom hunting bugs!", "🕺 Mr. Bean bug dance!");
+      outputBox.innerHTML = "<p>👻 Ghostfreak scanning code for bugs & edge cases...</p>";
       try {
         const res = await fetch("/review", {
           method: "POST",
@@ -935,10 +1102,10 @@
         if (!res.ok) throw new Error(data.detail || "Review failed");
         outputBox.innerHTML = formatMarkdownLite(data.review || "");
         renderCitations(data.sources || []);
-        stopChase("🧀 Review complete!", "🦗 Grasshopper: Scan done");
+        stopChase("🧀 Review complete!", "🕺 Mr. Bean dancing!");
       } catch (err) {
         outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
-        stopChase("💥 Review error!", "🦗 Grasshopper: Retry", "Error");
+        stopChase("💥 Review error!", "🕺 Mr. Bean retry", "Error");
       }
     });
   </script>
