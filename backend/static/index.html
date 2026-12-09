@@ -69,7 +69,7 @@
 
     .container {
       width: 100%;
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 14px;
       position: relative;
@@ -343,14 +343,14 @@
       margin-top: 12px;
     }
 
-    input, textarea {
+    input, textarea, select {
       width: 100%;
       background: rgba(5, 9, 18, 0.92);
       border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: 12px;
       padding: 11px 13px;
       color: #fff;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
     }
 
@@ -358,7 +358,7 @@
       color: #64748b;
     }
 
-    input:focus, textarea:focus {
+    input:focus, textarea:focus, select:focus {
       border-color: var(--omni-green);
       box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.16);
     }
@@ -444,14 +444,14 @@
       min-height: 220px;
       max-height: 460px;
       overflow-y: auto;
-      line-height: 1.6;
+      line-height: 1.65;
       font-size: 0.9rem;
       overflow-wrap: anywhere;
     }
 
     .output-box h3 {
       color: var(--omni-cyan);
-      margin: 10px 0 6px;
+      margin: 12px 0 6px;
       font-size: 1rem;
     }
 
@@ -800,6 +800,9 @@
         <label for="repoSlug">Repository Slug</label>
         <input id="repoSlug" type="text" value="" placeholder="Auto-filled after ingest (e.g., owner_repo)" autocomplete="off" />
 
+        <label for="diagramTypeSelect">Architecture Diagram Type (50+ Software & Spatial)</label>
+        <select id="diagramTypeSelect"></select>
+
         <label for="questionInput">Ask Grey Matter About Your Code (Ctrl + Enter)</label>
         <textarea id="questionInput" placeholder="Ask about architecture, flow, functions, or logic..."></textarea>
 
@@ -819,18 +822,18 @@
         <h2>
           <span>2. Cinema Intelligence Output</span>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <button class="btn-mini" id="copyMdBtn" type="button" title="Copy report as Markdown">📋 Copy MD</button>
-            <button class="btn-mini" id="dlMdBtn" type="button" title="Download report as Markdown file">⬇️ .md</button>
+            <button class="btn-mini" id="copyMdBtn" type="button" title="Copy full Markdown (Answer + Diagram + Q&A)">📋 Copy MD</button>
+            <button class="btn-mini" id="dlMdBtn" type="button" title="Download full Markdown file">⬇️ .md</button>
             <button class="btn-mini" id="pdfBtn" type="button" title="Save or Print as PDF">📄 Save PDF</button>
             <span class="badge" id="statusPill">Idle</span>
           </div>
         </h2>
 
-        <div class="output-box" id="outputBox">Ready! Paste a GitHub repository URL, click <b>XLR8 Ingest Repo</b>, and then <b>Ask Grey Matter</b> for answer, architecture diagram, and follow-up Q&amp;A.</div>
+        <div class="output-box" id="outputBox">Ready! Paste a GitHub repository URL, click <b>XLR8 Ingest Repo</b>, pick any of the <b>50+ Architecture Diagram Types</b>, and click <b>Ask Grey Matter</b>.</div>
 
         <div class="section-subcard" id="diagramCard" style="display:none;">
           <div class="section-subcard-head">
-            <h3>📐 Architecture Flow Diagram</h3>
+            <h3 id="diagramTitle">📐 Architecture Flow Diagram</h3>
             <button class="btn-mini" id="toggleMermaidBtn" type="button">🔀 Visual View</button>
           </div>
           <pre class="diagram-pre" id="diagramBox"></pre>
@@ -885,6 +888,85 @@
       mermaid.initialize({ startOnLoad: false, theme: "dark" });
     }
 
+    const diagramCatalog = [
+      { group: "Software & IT", name: "System architecture diagram" },
+      { group: "Software & IT", name: "Application architecture diagram" },
+      { group: "Software & IT", name: "Solution architecture diagram" },
+      { group: "Software & IT", name: "Enterprise architecture diagram" },
+      { group: "Software & IT", name: "Cloud architecture diagram" },
+      { group: "Software & IT", name: "Network architecture diagram" },
+      { group: "Software & IT", name: "Infrastructure architecture diagram" },
+      { group: "Software & IT", name: "Deployment diagram" },
+      { group: "Software & IT", name: "Integration architecture diagram" },
+      { group: "Software & IT", name: "Data architecture diagram" },
+      { group: "Software & IT", name: "Data flow diagram (DFD)" },
+      { group: "Software & IT", name: "Information architecture diagram" },
+      { group: "Software & IT", name: "Security architecture diagram" },
+      { group: "Software & IT", name: "DevOps / CI/CD architecture diagram" },
+      { group: "Software & IT", name: "Frontend architecture diagram" },
+      { group: "Software & IT", name: "Microservices architecture diagram" },
+      { group: "Software & IT", name: "Event-driven architecture diagram" },
+      { group: "Software & IT", name: "Component diagram" },
+      { group: "Software & IT", name: "Class diagram" },
+      { group: "Software & IT", name: "Object diagram" },
+      { group: "Software & IT", name: "Package diagram" },
+      { group: "Software & IT", name: "Composite structure diagram" },
+      { group: "Software & IT", name: "Profile diagram" },
+      { group: "Software & IT", name: "Sequence diagram" },
+      { group: "Software & IT", name: "Activity diagram" },
+      { group: "Software & IT", name: "State machine diagram" },
+      { group: "Software & IT", name: "Use case diagram" },
+      { group: "Software & IT", name: "Entity-relationship diagram (ERD)" },
+      { group: "Software & IT", name: "C4 model: Context diagram" },
+      { group: "Software & IT", name: "C4 model: Container diagram" },
+      { group: "Software & IT", name: "C4 model: Component diagram" },
+      { group: "Software & IT", name: "C4 model: Code diagram" },
+      { group: "Building & Spatial", name: "Concept diagram" },
+      { group: "Building & Spatial", name: "Parti diagram" },
+      { group: "Building & Spatial", name: "Program diagram" },
+      { group: "Building & Spatial", name: "Adjacency (bubble) diagram" },
+      { group: "Building & Spatial", name: "Zoning diagram" },
+      { group: "Building & Spatial", name: "Circulation diagram" },
+      { group: "Building & Spatial", name: "Massing diagram" },
+      { group: "Building & Spatial", name: "Form diagram" },
+      { group: "Building & Spatial", name: "Contextual / Site analysis diagram" },
+      { group: "Building & Spatial", name: "Structural diagram" },
+      { group: "Building & Spatial", name: "Sectional diagram" },
+      { group: "Building & Spatial", name: "Planimetric diagram" },
+      { group: "Building & Spatial", name: "Axonometric / Exploded axonometric diagram" },
+      { group: "Building & Spatial", name: "Sun path / Shadow study diagram" },
+      { group: "Building & Spatial", name: "Passive design / Environmental / Sustainability diagram" },
+      { group: "Building & Spatial", name: "Landscape and vegetation diagram" },
+      { group: "Building & Spatial", name: "Acoustic and lighting diagram" },
+      { group: "Building & Spatial", name: "Material and surface diagram" },
+      { group: "Building & Spatial", name: "View and axis diagram" },
+      { group: "Building & Spatial", name: "Wayfinding diagram" },
+      { group: "Building & Spatial", name: "Scaled diagram" },
+      { group: "Building & Spatial", name: "Sequential / Process diagram" },
+      { group: "Building & Spatial", name: "Topological diagram" },
+      { group: "Building & Spatial", name: "Post-facto diagram (fire escape & accessibility)" }
+    ];
+
+    const diagramTypeSelect = document.getElementById("diagramTypeSelect");
+    const diagramTitle = document.getElementById("diagramTitle");
+
+    (function populateDiagramSelect() {
+      const groups = ["Software & IT", "Building & Spatial"];
+      groups.forEach((gName) => {
+        const optGroup = document.createElement("optgroup");
+        optGroup.label = `--- ${gName} ---`;
+        diagramCatalog
+          .filter((item) => item.group === gName)
+          .forEach((item) => {
+            const opt = document.createElement("option");
+            opt.value = item.name;
+            opt.textContent = `[${gName}] ${item.name}`;
+            optGroup.appendChild(opt);
+          });
+        diagramTypeSelect.appendChild(optGroup);
+      });
+    })();
+
     const omniDial = document.getElementById("omniDial");
     const transformFlash = document.getElementById("transformFlash");
     const alienSubtitle = document.getElementById("alienSubtitle");
@@ -912,7 +994,7 @@
 
     let lastMarkdownExport = "";
     let showVisualMermaid = false;
-    let proverbLangMode = "both"; // "both" | "en" | "te"
+    let proverbLangMode = "both";
 
     const proverbsEn = [
       "“Measure twice, cut once.” — Clean architecture saves hours of debugging.",
@@ -923,7 +1005,7 @@
     ];
 
     const proverbsTe = [
-      "“అమ్మకు అమ్మే కానీ, ఆలోచనకు మించి కోడ్ లేదు.” — ముందు flow అర్థం చేసుకుని రాయి.",
+      "“ఆలోచనకు మించి కోడ్ లేదు.” — ముందు flow అర్థం చేసుకుని రాయి.",
       "“చినుకులు చినుకులు కలిస్తేనే మహాసముద్రం.” — చిన్న clear functions పెద్ద system నిలబెడతాయి.",
       "“ముందు చూపుతో వేసిన అడుగు వెనుక కష్టం తప్పిస్తుంది.” — Edge cases ముందే handle చేయి.",
       "“ఆలస్యం అమృతం విషం.” — Error handling & retries time కాపాడతాయి."
@@ -1250,23 +1332,26 @@
         .replace(/>/g, "&gt;");
     }
 
+    function formatInlineMarkdown(str) {
+      return str
+        .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+    }
+
     function formatMarkdownLite(raw) {
       const safe = escapeHtml(raw || "");
       const lines = safe.split("\n");
       let html = "";
       for (const line of lines) {
         if (line.startsWith("### ") || line.startsWith("## ")) {
-          html += `<h3>${line.replace(/^#{2,3}\s+/, "")}</h3>`;
-        } else if (line.trim().startsWith("* ") || line.trim().startsWith("- ")) {
-          const item = line.trim().slice(2).replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
+          html += `<h3>${formatInlineMarkdown(line.replace(/^#{2,3}\s+/, ""))}</h3>`;
+        } else if (/^\s*[\*\-]\s+/.test(line)) {
+          const item = formatInlineMarkdown(line.replace(/^\s*[\*\-]\s+/, ""));
           html += `<li>${item}</li>`;
         } else if (line.trim() === "") {
           html += "<br/>";
         } else {
-          const formatted = line
-            .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")
-            .replace(/`([^`]+)`/g, "<code>$1</code>");
-          html += `<p>${formatted}</p>`;
+          html += `<p>${formatInlineMarkdown(line)}</p>`;
         }
       }
       return html;
@@ -1309,7 +1394,8 @@
       }
     }
 
-    function renderDiagram(diagramText) {
+    function renderDiagram(diagramText, diagramTypeLabel = "Architecture Flow Diagram") {
+      diagramTitle.textContent = `📐 ${diagramTypeLabel}`;
       if (diagramText && diagramText.trim()) {
         diagramBox.textContent = diagramText.trim();
         diagramCard.style.display = "block";
@@ -1343,7 +1429,7 @@
           `<div class="followup-a">${escapeHtml(aText)}</div>`;
         div.querySelector(".followup-q").addEventListener("click", () => {
           document.getElementById("questionInput").value = qText;
-          document.getElementById("queryBtn").click();
+          runQueryFlow(qText, 4, "Architecture & Q&A");
         });
         followupList.appendChild(div);
       });
@@ -1367,11 +1453,11 @@
       });
     }
 
-    function updateMarkdownExport(title, mainMd, diagramStr, followupsArr) {
+    function updateMarkdownExport(title, mainMd, diagramStr, diagramTypeLabel, followupsArr) {
       const slug = document.getElementById("repoSlug").value.trim() || "repository";
       let md = `# RepoMind AI — ${title} (${slug})\n\n${mainMd || ""}\n`;
       if (diagramStr && diagramStr.trim()) {
-        md += `\n## Architecture Flow Diagram\n\`\`\`text\n${diagramStr.trim()}\n\`\`\`\n`;
+        md += `\n## ${diagramTypeLabel || "Architecture Diagram"}\n\`\`\`text\n${diagramStr.trim()}\n\`\`\`\n`;
       }
       if (Array.isArray(followupsArr) && followupsArr.length > 0) {
         md += `\n## Follow-Up Questions & Answers\n`;
@@ -1481,7 +1567,7 @@
           `- **Repo Slug:** \`${data.repo_slug}\`\n` +
           `- **Branch:** ${data.branch} • **Files:** ${data.file_count} • **Chunks:** ${data.chunk_count}`;
         outputBox.innerHTML = formatMarkdownLite(summaryText);
-        updateMarkdownExport("Ingest Summary", summaryText, "", []);
+        updateMarkdownExport("Ingest Summary", summaryText, "", "", []);
         stopChase("🧀 Jerry saved all chunks!", "🕺 Mr. Bean celebrating!");
       } catch (err) {
         outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
@@ -1492,20 +1578,26 @@
     async function runQueryFlow(customQuestion = null, alienIndex = 4, label = "Query") {
       setAlienMode(alienIndex, true);
       const repo_slug = document.getElementById("repoSlug").value.trim();
-      const question = (customQuestion ?? document.getElementById("questionInput").value).trim();
-      if (!repo_slug || !question) {
+      const baseQuestion = (customQuestion ?? document.getElementById("questionInput").value).trim();
+      const selectedDiagram = diagramTypeSelect.value || "System architecture diagram";
+      if (!repo_slug || !baseQuestion) {
         outputBox.innerHTML = "<p>⚠️ Enter Repo Slug and question first.</p>";
         playErrorSound();
         return;
       }
+      const questionWithDiagram =
+        `${baseQuestion}\n\n` +
+        `Generate the architecture_diagram specifically formatted as a "${selectedDiagram}" ` +
+        `(map repository concepts/flow clearly if it is a spatial or software diagram type).`;
+
       startChase("🐱 Tom & Grey Matter working!", "🕺 Mr. Bean groove mode!");
-      outputBox.innerHTML = "<p>🧠 Building answer, diagram & follow-ups...</p>";
+      outputBox.innerHTML = `<p>🧠 Building answer, ${escapeHtml(selectedDiagram)} & follow-ups...</p>`;
 
       const executeQuery = async () => {
         const res = await fetch("/query", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ repo_slug, question, top_k: 4 })
+          body: JSON.stringify({ repo_slug, question: questionWithDiagram, top_k: 4 })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Query failed");
@@ -1525,12 +1617,12 @@
         const diag = data.architecture_diagram || "";
         const fups = data.follow_up_qa || [];
         outputBox.innerHTML = formatMarkdownLite(ans);
-        renderDiagram(diag);
+        renderDiagram(diag, selectedDiagram);
         renderFollowups(fups);
         renderCitations(data.sources || []);
-        updateMarkdownExport(label, ans, diag, fups);
+        updateMarkdownExport(label, ans, diag, selectedDiagram, fups);
         saveRecentRepo(document.getElementById("repoSlug").value.trim() || repo_slug, document.getElementById("repoUrl").value.trim());
-        stopChase("🧀 Ready! Tap Save PDF anytime.", "🕺 Mr. Bean dancing!");
+        stopChase("🧀 Ready! Tap Copy MD or Save PDF.", "🕺 Mr. Bean dancing!");
       } catch (err) {
         outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
         stopChase("💥 Query failed!", "🕺 Mr. Bean retry", "Error", true);
@@ -1590,7 +1682,7 @@
         const rev = data.review || "";
         outputBox.innerHTML = formatMarkdownLite(rev);
         renderCitations(data.sources || []);
-        updateMarkdownExport("Code Review", rev, "", []);
+        updateMarkdownExport("Code Review", rev, "", "", []);
         saveRecentRepo(document.getElementById("repoSlug").value.trim() || repo_slug, document.getElementById("repoUrl").value.trim());
         stopChase("🧀 Review complete!", "🕺 Mr. Bean dancing!");
       } catch (err) {
