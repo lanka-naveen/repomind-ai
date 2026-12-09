@@ -294,6 +294,10 @@
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
+    input::placeholder, textarea::placeholder {
+      color: #64748b;
+    }
+
     input:focus, textarea:focus {
       border-color: var(--omni-green);
       box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.16);
@@ -556,20 +560,20 @@
         </h2>
 
         <label for="repoUrl">GitHub Repository URL</label>
-        <input id="repoUrl" type="text" value="https://github.com/lanka-naveen/blackjack-game-javascript.git" />
+        <input id="repoUrl" type="text" value="" placeholder="Paste any public GitHub repository URL (e.g., https://github.com/owner/repo)" autocomplete="off" />
 
         <div class="btn-row">
           <button class="action-btn btn-ingest" id="ingestBtn">⚡ XLR8 Ingest Repo</button>
         </div>
 
-        <label for="repoSlug">Repository Slug (Persisted on Disk)</label>
-        <input id="repoSlug" type="text" value="lanka-naveen_blackjack-game-javascript" />
+        <label for="repoSlug">Repository Slug (Auto-filled after Ingest)</label>
+        <input id="repoSlug" type="text" value="" placeholder="owner_repo" autocomplete="off" />
 
         <label for="questionInput">Ask Grey Matter About Your Code</label>
-        <textarea id="questionInput">How are card values, Ace handling, and dealer turn logic implemented?</textarea>
+        <textarea id="questionInput" placeholder="Ask any question about the repository's architecture, functions, or logic..."></textarea>
 
         <label for="focusInput">Grasshopper Review Focus</label>
-        <input id="focusInput" type="text" value="bugs, edge cases, DOM event handling" />
+        <input id="focusInput" type="text" value="" placeholder="e.g., bugs, security, edge cases, performance" autocomplete="off" />
 
         <div class="btn-row">
           <button class="action-btn btn-query" id="queryBtn">🧠 Ask Grey Matter</button>
@@ -582,7 +586,7 @@
           <span>2. Cinema Intelligence Output</span>
           <span class="badge" id="statusPill">Idle</span>
         </h2>
-        <div class="output-box" id="outputBox">Ready! Click an Omnitrix mode, <b>Ask Grey Matter</b>, or <b>Grasshopper Review</b> to start the show.</div>
+        <div class="output-box" id="outputBox">Ready! Paste a GitHub repository URL, click <b>XLR8 Ingest Repo</b>, and then <b>Ask Grey Matter</b> or run a <b>Grasshopper Review</b>.</div>
         <div class="citation-list" id="citationList"></div>
       </div>
     </div>
@@ -778,6 +782,10 @@
     document.getElementById("ingestBtn").addEventListener("click", async () => {
       setAlienMode(0);
       const repo_url = document.getElementById("repoUrl").value.trim();
+      if (!repo_url) {
+        outputBox.innerHTML = "<p>⚠️ Please enter a public GitHub repository URL first.</p>";
+        return;
+      }
       startChase("🐱 Tom chasing repo packets across GitHub!", "🦗 Grasshopper: Indexing chunks...");
       outputBox.innerHTML = "<p>⚡ XLR8 sprinting through repository files...</p>";
       try {
@@ -805,6 +813,10 @@
       setAlienMode(1);
       const repo_slug = document.getElementById("repoSlug").value.trim();
       const question = document.getElementById("questionInput").value.trim();
+      if (!repo_slug || !question) {
+        outputBox.innerHTML = "<p>⚠️ Please ingest a repository (or enter a Repo Slug) and type your question.</p>";
+        return;
+      }
       startChase("🐱 Tom chasing vectors while Grey Matter thinks!", "🦗 Grasshopper: Tracing logic...");
       outputBox.innerHTML = "<p>🧠 Grey Matter analyzing retrieved code chunks...</p>";
       try {
@@ -827,7 +839,11 @@
     document.getElementById("reviewBtn").addEventListener("click", async () => {
       setAlienMode(2);
       const repo_slug = document.getElementById("repoSlug").value.trim();
-      const focus = document.getElementById("focusInput").value.trim();
+      const focus = document.getElementById("focusInput").value.trim() || "bugs, edge cases, security";
+      if (!repo_slug) {
+        outputBox.innerHTML = "<p>⚠️ Please ingest a repository (or enter a Repo Slug) first.</p>";
+        return;
+      }
       startChase("🐱 Tom & Grasshopper hunting bugs!", "🦗 Grasshopper: Scanning edge cases...");
       outputBox.innerHTML = "<p>🦗 Grasshopper leaping through code for bugs & edge cases...</p>";
       try {
