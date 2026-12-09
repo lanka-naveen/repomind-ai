@@ -7,11 +7,10 @@
   <style>
     :root {
       --bg-dark: #060911;
-      --panel-bg: rgba(13, 20, 36, 0.88);
+      --panel-bg: rgba(13, 20, 36, 0.9);
       --omni-green: #39ff14;
       --omni-cyan: #00f5d4;
       --chase-amber: #ffb703;
-      --chase-coral: #ff595e;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
     }
@@ -28,10 +27,9 @@
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 105px;
+      padding-bottom: 92px;
     }
 
-    /* Animated Cyber Cinema Grid */
     body::before {
       content: "";
       position: fixed;
@@ -50,7 +48,6 @@
       to { background-position: 44px 44px, 44px 44px; }
     }
 
-    /* Omnitrix Transform Flash Overlay */
     .transform-flash {
       position: fixed;
       inset: 0;
@@ -70,154 +67,146 @@
     }
 
     .container {
+      width: 100%;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 22px 20px;
+      padding: 14px;
       position: relative;
       z-index: 1;
     }
 
-    /* Top Header */
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 14px;
       background: var(--panel-bg);
       border: 1px solid rgba(57, 255, 20, 0.35);
-      border-radius: 22px;
-      padding: 18px 24px;
-      box-shadow: 0 0 36px rgba(57, 255, 20, 0.14);
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: 0 0 30px rgba(57, 255, 20, 0.12);
       backdrop-filter: blur(14px);
-      margin-bottom: 22px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 260px;
     }
 
     .omnitrix-btn {
-      width: 72px;
-      height: 72px;
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
       border-radius: 50%;
       background: #08111a;
-      border: 3px solid var(--omni-green);
-      box-shadow: 0 0 22px rgba(57, 255, 20, 0.65), inset 0 0 14px rgba(57, 255, 20, 0.45);
+      border: 2.5px solid var(--omni-green);
+      box-shadow: 0 0 18px rgba(57, 255, 20, 0.6);
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-    }
-
-    .omnitrix-btn:hover {
-      transform: scale(1.1) rotate(90deg);
-      box-shadow: 0 0 34px rgba(57, 255, 20, 0.95);
+      transition: transform 0.3s ease;
     }
 
     .omnitrix-btn.transforming {
-      animation: omniSpin 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: omniSpin 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes omniSpin {
       0% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.24); box-shadow: 0 0 45px #39ff14; }
+      50% { transform: rotate(180deg) scale(1.18); }
       100% { transform: rotate(360deg) scale(1); }
     }
 
     .brand-title h1 {
-      font-size: 1.6rem;
-      letter-spacing: 0.4px;
+      font-size: clamp(1.2rem, 4vw, 1.6rem);
       background: linear-gradient(90deg, #ffffff, var(--omni-green), var(--omni-cyan));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .brand-title p {
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
     }
 
     .alien-modes {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 22px 20px; }
+      .alien-modes { width: auto; }
     }
 
     .alien-pill {
-      padding: 9px 15px;
+      flex: 1 1 auto;
+      text-align: center;
+      padding: 8px 12px;
       border-radius: 999px;
       border: 1px solid rgba(148, 163, 184, 0.28);
       background: rgba(15, 23, 42, 0.9);
       color: var(--text-muted);
-      font-size: 0.83rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .alien-pill:hover {
-      border-color: var(--omni-green);
-      color: #fff;
     }
 
     .alien-pill.active {
       border-color: var(--omni-green);
       color: #031207;
       background: var(--omni-green);
-      box-shadow: 0 0 18px rgba(57, 255, 20, 0.6);
-      transform: translateY(-2px);
     }
 
-    /* Alien Character Showcase Stage */
     .alien-stage {
       background: linear-gradient(135deg, rgba(16, 36, 28, 0.82), rgba(11, 18, 34, 0.92));
       border: 1px solid rgba(57, 255, 20, 0.3);
-      border-radius: 20px;
-      padding: 14px 20px;
-      margin-bottom: 22px;
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
-      box-shadow: inset 0 0 24px rgba(57, 255, 20, 0.06);
     }
 
     .alien-character-box {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
+      flex: 1 1 240px;
     }
 
     .alien-svg-wrap {
-      width: 84px;
-      height: 84px;
-      border-radius: 18px;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      border-radius: 14px;
       background: rgba(5, 10, 18, 0.85);
       border: 1.5px solid rgba(57, 255, 20, 0.45);
       display: grid;
       place-items: center;
-      animation: heroFloat 2.6s ease-in-out infinite;
-    }
-
-    @keyframes heroFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-6px) scale(1.03); }
     }
 
     .alien-meta h3 {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       color: var(--omni-green);
     }
 
     .alien-meta p {
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .hopper-badge {
@@ -226,43 +215,43 @@
       gap: 10px;
       background: rgba(7, 13, 24, 0.9);
       border: 1px solid rgba(0, 245, 212, 0.35);
-      border-radius: 14px;
-      padding: 8px 14px;
-      font-size: 0.82rem;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
       color: var(--omni-cyan);
     }
 
-    /* Main Grid */
     .grid {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 22px;
+      grid-template-columns: 1fr;
+      gap: 18px;
     }
 
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: 1fr; }
+    @media (min-width: 920px) {
+      .grid { grid-template-columns: 1fr 1.25fr; gap: 22px; }
     }
 
     .card {
       background: var(--panel-bg);
       border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 20px;
-      padding: 22px;
+      border-radius: 18px;
+      padding: 16px;
       backdrop-filter: blur(12px);
-      transition: border-color 0.3s ease;
+      min-width: 0;
     }
 
-    .card:hover {
-      border-color: rgba(57, 255, 20, 0.42);
+    @media (min-width: 768px) {
+      .card { padding: 22px; }
     }
 
     .card h2 {
-      font-size: 1.1rem;
-      margin-bottom: 14px;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      color: #fff;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .badge {
@@ -291,7 +280,6 @@
       color: #fff;
       font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     input::placeholder, textarea::placeholder {
@@ -304,82 +292,76 @@
     }
 
     textarea {
-      min-height: 86px;
+      min-height: 82px;
       resize: vertical;
     }
 
     .btn-row {
       display: flex;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
       flex-wrap: wrap;
     }
 
     button.action-btn {
-      flex: 1;
-      min-width: 140px;
-      padding: 12px 16px;
+      flex: 1 1 140px;
+      min-height: 44px;
+      padding: 11px 14px;
       border: none;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-    }
-
-    button.action-btn:hover {
-      transform: translateY(-2px) scale(1.02);
-    }
-
-    button.action-btn:active {
-      transform: scale(0.97);
     }
 
     .btn-ingest {
       background: linear-gradient(135deg, #39ff14, #00c853);
       color: #031207;
-      box-shadow: 0 6px 20px rgba(57, 255, 20, 0.32);
     }
 
     .btn-query {
       background: linear-gradient(135deg, #00f5d4, #00bbf9);
       color: #04131c;
-      box-shadow: 0 6px 20px rgba(0, 245, 212, 0.3);
     }
 
     .btn-review {
       background: linear-gradient(135deg, #ffb703, #fb8500);
       color: #1c0d02;
-      box-shadow: 0 6px 20px rgba(255, 183, 3, 0.32);
     }
 
-    /* Formatted Output Box */
+    .btn-pdf {
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--omni-cyan);
+      border: 1px solid rgba(0, 245, 212, 0.45);
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .output-box {
       background: rgba(5, 9, 18, 0.94);
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 14px;
-      padding: 18px;
-      min-height: 310px;
-      max-height: 540px;
+      padding: 14px;
+      min-height: 220px;
+      max-height: 460px;
       overflow-y: auto;
-      line-height: 1.65;
-      font-size: 0.93rem;
+      line-height: 1.6;
+      font-size: 0.9rem;
+      overflow-wrap: anywhere;
     }
 
     .output-box h3 {
       color: var(--omni-cyan);
-      margin: 12px 0 6px;
-      font-size: 1.02rem;
+      margin: 10px 0 6px;
+      font-size: 1rem;
     }
 
-    .output-box p {
-      margin-bottom: 8px;
-    }
-
-    .output-box li {
-      margin-left: 20px;
-      margin-bottom: 6px;
-    }
+    .output-box p { margin-bottom: 8px; }
+    .output-box li { margin-left: 18px; margin-bottom: 6px; }
 
     .output-box code {
       background: rgba(57, 255, 20, 0.12);
@@ -387,11 +369,61 @@
       padding: 1px 6px;
       border-radius: 6px;
       font-family: Consolas, monospace;
+      font-size: 0.84rem;
+    }
+
+    .section-subcard {
+      margin-top: 14px;
+      background: rgba(7, 13, 24, 0.9);
+      border: 1px solid rgba(0, 245, 212, 0.28);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .section-subcard h3 {
+      font-size: 0.92rem;
+      color: var(--omni-cyan);
+      margin-bottom: 8px;
+    }
+
+    .diagram-pre {
+      background: #03070e;
+      border: 1px solid rgba(57, 255, 20, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--omni-green);
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .followup-item {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-left: 3px solid var(--chase-amber);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .followup-q {
+      font-weight: 700;
       font-size: 0.86rem;
+      color: #fff;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+
+    .followup-a {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     .citation-list {
-      margin-top: 14px;
+      margin-top: 12px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -402,50 +434,53 @@
       border: 1px solid rgba(0, 245, 212, 0.35);
       border-left: 3px solid var(--omni-green);
       border-radius: 9px;
-      padding: 7px 12px;
-      font-size: 0.82rem;
+      padding: 6px 10px;
+      font-size: 0.78rem;
       color: var(--omni-cyan);
       font-family: Consolas, monospace;
+      overflow-wrap: anywhere;
     }
 
-    /* Tom & Jerry Cartoon Chase Footer Track */
     .chase-stage {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      height: 76px;
-      background: linear-gradient(180deg, rgba(8, 14, 26, 0.92), #04070d);
+      height: 64px;
+      background: linear-gradient(180deg, rgba(8, 14, 26, 0.94), #04070d);
       border-top: 2px dashed rgba(255, 183, 3, 0.45);
       z-index: 20;
       overflow: hidden;
       display: flex;
       align-items: center;
-      padding: 0 18px;
+      padding: 0 12px;
     }
 
     .chase-status {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--chase-amber);
       font-weight: 700;
       z-index: 3;
-      background: rgba(6, 10, 18, 0.94);
-      padding: 6px 13px;
+      background: rgba(6, 10, 18, 0.95);
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid rgba(255, 183, 3, 0.4);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
     .tom-actor, .jerry-actor, .dust-cloud {
       position: absolute;
-      bottom: 8px;
+      bottom: 6px;
       pointer-events: none;
     }
 
     .dust-cloud {
-      font-size: 1.1rem;
+      font-size: 1rem;
       opacity: 0;
-      bottom: 14px;
+      bottom: 12px;
     }
 
     .chase-active .tom-actor {
@@ -471,20 +506,20 @@
     }
 
     @keyframes tomRunTrack {
-      0% { left: 16%; transform: translateY(0) rotate(-3deg); }
-      50% { left: 52%; transform: translateY(-7px) rotate(3deg); }
-      100% { left: 86%; transform: translateY(0) rotate(-3deg); }
+      0% { left: 18%; transform: translateY(0); }
+      50% { left: 52%; transform: translateY(-6px); }
+      100% { left: 84%; transform: translateY(0); }
     }
 
     @keyframes jerryRunTrack {
-      0% { left: 26%; transform: translateY(-4px); }
-      50% { left: 63%; transform: translateY(0); }
-      100% { left: 96%; transform: translateY(-4px); }
+      0% { left: 28%; transform: translateY(-3px); }
+      50% { left: 62%; transform: translateY(0); }
+      100% { left: 92%; transform: translateY(-3px); }
     }
 
     @keyframes dustTrail {
-      0% { opacity: 0.85; left: 22%; transform: scale(0.7); }
-      100% { opacity: 0; left: 14%; transform: scale(1.7) translateY(-10px); }
+      0% { opacity: 0.85; left: 24%; transform: scale(0.7); }
+      100% { opacity: 0; left: 16%; transform: scale(1.6) translateY(-8px); }
     }
 
     @keyframes legSwingA {
@@ -496,6 +531,28 @@
       from { transform: rotate(28deg); }
       to { transform: rotate(-28deg); }
     }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding-bottom: 0 !important;
+      }
+      body::before, .transform-flash, .alien-stage, .alien-modes,
+      .omnitrix-btn, .grid > .card:first-child, .chase-stage, .btn-pdf {
+        display: none !important;
+      }
+      .grid { grid-template-columns: 1fr !important; }
+      .card, .output-box, .section-subcard, .followup-item, .diagram-pre {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .diagram-pre { color: #065f46 !important; }
+    }
   </style>
 </head>
 <body>
@@ -505,7 +562,7 @@
     <header>
       <div class="brand">
         <button class="omnitrix-btn" id="omniDial" title="Click to transform Alien Form!">
-          <svg width="44" height="44" viewBox="0 0 100 100">
+          <svg width="34" height="34" viewBox="0 0 100 100">
             <circle cx="50" cy="50" r="44" fill="#09131c" stroke="#39ff14" stroke-width="6"/>
             <polygon points="22,18 78,18 50,50" fill="#39ff14"/>
             <polygon points="22,82 78,82 50,50" fill="#39ff14"/>
@@ -524,7 +581,6 @@
       </div>
     </header>
 
-    <!-- Ben 10 Alien + Grasshopper Showcase Bar -->
     <div class="alien-stage">
       <div class="alien-character-box">
         <div class="alien-svg-wrap" id="alienArtwork"></div>
@@ -535,19 +591,16 @@
       </div>
 
       <div class="hopper-badge">
-        <!-- Detailed Cartoon Grasshopper SVG -->
-        <svg width="46" height="38" viewBox="0 0 120 95">
+        <svg width="38" height="32" viewBox="0 0 120 95">
           <path d="M36 62 L14 86 L34 88" stroke="#39ff14" stroke-width="6" fill="none" stroke-linecap="round"/>
           <path d="M68 62 L98 86 L76 89" stroke="#39ff14" stroke-width="6" fill="none" stroke-linecap="round"/>
           <ellipse cx="56" cy="52" rx="28" ry="14" fill="#22c55e" stroke="#052e16" stroke-width="3"/>
           <circle cx="82" cy="36" r="14" fill="#4ade80" stroke="#052e16" stroke-width="3"/>
           <circle cx="87" cy="32" r="4.5" fill="#00f5d4"/>
-          <path d="M80 22 Q70 5 54 8" stroke="#39ff14" stroke-width="3" fill="none"/>
-          <path d="M88 23 Q98 5 114 9" stroke="#39ff14" stroke-width="3" fill="none"/>
         </svg>
         <div>
           <div style="font-weight:700;">Grasshopper Bug-Scout</div>
-          <div id="hopperStatus" style="font-size:0.74rem;color:#94a3b8;">Leaping across code chunks</div>
+          <div id="hopperStatus" style="font-size:0.72rem;color:#94a3b8;">Leaping across code chunks</div>
         </div>
       </div>
     </div>
@@ -556,24 +609,24 @@
       <div class="card">
         <h2>
           <span>1. Repository & Alien Controls</span>
-          <span class="badge">Disk Index Ready</span>
+          <span class="badge">Free Tier Ready</span>
         </h2>
 
         <label for="repoUrl">GitHub Repository URL</label>
-        <input id="repoUrl" type="text" value="" placeholder="Paste any public GitHub repository URL (e.g., https://github.com/owner/repo)" autocomplete="off" />
+        <input id="repoUrl" type="text" value="" placeholder="Paste any public GitHub repo URL" autocomplete="off" />
 
         <div class="btn-row">
           <button class="action-btn btn-ingest" id="ingestBtn">⚡ XLR8 Ingest Repo</button>
         </div>
 
-        <label for="repoSlug">Repository Slug (Auto-filled after Ingest)</label>
-        <input id="repoSlug" type="text" value="" placeholder="owner_repo" autocomplete="off" />
+        <label for="repoSlug">Repository Slug</label>
+        <input id="repoSlug" type="text" value="" placeholder="Auto-filled after ingest (e.g., owner_repo)" autocomplete="off" />
 
         <label for="questionInput">Ask Grey Matter About Your Code</label>
-        <textarea id="questionInput" placeholder="Ask any question about the repository's architecture, functions, or logic..."></textarea>
+        <textarea id="questionInput" placeholder="Ask about architecture, flow, functions, or logic..."></textarea>
 
         <label for="focusInput">Grasshopper Review Focus</label>
-        <input id="focusInput" type="text" value="" placeholder="e.g., bugs, security, edge cases, performance" autocomplete="off" />
+        <input id="focusInput" type="text" value="" placeholder="e.g., bugs, security, edge cases" autocomplete="off" />
 
         <div class="btn-row">
           <button class="action-btn btn-query" id="queryBtn">🧠 Ask Grey Matter</button>
@@ -581,53 +634,51 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="printableReport">
         <h2>
           <span>2. Cinema Intelligence Output</span>
-          <span class="badge" id="statusPill">Idle</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button class="btn-pdf" id="pdfBtn" type="button" title="Save or Print as PDF">📄 Save PDF</button>
+            <span class="badge" id="statusPill">Idle</span>
+          </div>
         </h2>
-        <div class="output-box" id="outputBox">Ready! Paste a GitHub repository URL, click <b>XLR8 Ingest Repo</b>, and then <b>Ask Grey Matter</b> or run a <b>Grasshopper Review</b>.</div>
+
+        <div class="output-box" id="outputBox">Ready! Paste a GitHub repository URL, click <b>XLR8 Ingest Repo</b>, and then <b>Ask Grey Matter</b> for answer, architecture diagram, and follow-up Q&amp;A.</div>
+
+        <div class="section-subcard" id="diagramCard" style="display:none;">
+          <h3>📐 Architecture Flow Diagram</h3>
+          <pre class="diagram-pre" id="diagramBox"></pre>
+        </div>
+
+        <div class="section-subcard" id="followupCard" style="display:none;">
+          <h3>💡 Follow-Up Questions &amp; Answers (Tap question to ask)</h3>
+          <div id="followupList"></div>
+        </div>
+
         <div class="citation-list" id="citationList"></div>
       </div>
     </div>
   </div>
 
-  <!-- Tom & Jerry Cartoon Chase Footer -->
   <div class="chase-stage" id="chaseStage">
-    <div class="chase-status" id="chaseStatus">🎬 Tom & Jerry ready on set!</div>
+    <div class="chase-status" id="chaseStatus">🎬 Tom &amp; Jerry ready on set!</div>
     <div class="dust-cloud">💨</div>
 
-    <!-- Cartoon TOM SVG -->
     <div class="tom-actor" style="left: 18%;">
-      <svg width="62" height="50" viewBox="0 0 140 110">
-        <path d="M22 72 Q4 52 14 34" stroke="#64748b" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <svg width="54" height="44" viewBox="0 0 140 110">
         <ellipse cx="48" cy="70" rx="26" ry="18" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
-        <ellipse cx="50" cy="73" rx="15" ry="10" fill="#cbd5e1"/>
         <circle cx="84" cy="54" r="22" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
         <polygon points="68,36 64,14 80,32" fill="#64748b" stroke="#1e293b" stroke-width="2.5"/>
         <polygon points="92,33 102,14 104,36" fill="#64748b" stroke="#1e293b" stroke-width="2.5"/>
-        <ellipse cx="90" cy="49" rx="5" ry="6" fill="#fef08a" stroke="#1e293b" stroke-width="2"/>
-        <circle cx="92" cy="49" r="2.5" fill="#0f172a"/>
-        <ellipse cx="96" cy="58" rx="10" ry="7" fill="#f1f5f9"/>
-        <polygon points="95,53 101,53 98,57" fill="#fb7185"/>
-        <line x1="88" y1="57" x2="72" y2="55" stroke="#0f172a" stroke-width="2"/>
-        <line x1="88" y1="60" x2="72" y2="63" stroke="#0f172a" stroke-width="2"/>
         <rect class="leg-a" x="34" y="84" width="8" height="16" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
         <rect class="leg-b" x="56" y="84" width="8" height="16" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
       </svg>
     </div>
 
-    <!-- Cartoon JERRY SVG -->
     <div class="jerry-actor" style="left: 27%;">
-      <svg width="46" height="38" viewBox="0 0 110 90">
-        <path d="M20 62 Q4 48 10 32" stroke="#f472b6" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <svg width="40" height="34" viewBox="0 0 110 90">
         <ellipse cx="42" cy="58" rx="18" ry="13" fill="#a16207" stroke="#451a03" stroke-width="2.5"/>
-        <circle cx="56" cy="30" r="13" fill="#a16207" stroke="#451a03" stroke-width="2.5"/>
-        <circle cx="56" cy="30" r="8" fill="#f9a8d4"/>
         <circle cx="66" cy="46" r="15" fill="#a16207" stroke="#451a03" stroke-width="2.5"/>
-        <circle cx="72" cy="43" r="3.5" fill="#fff"/>
-        <circle cx="73" cy="43" r="1.8" fill="#000"/>
-        <circle cx="81" cy="47" r="2.5" fill="#1c1917"/>
         <rect class="leg-b" x="32" y="68" width="6" height="11" rx="3" fill="#a16207" stroke="#451a03" stroke-width="2"/>
         <rect class="leg-a" x="48" y="68" width="6" height="11" rx="3" fill="#a16207" stroke="#451a03" stroke-width="2"/>
       </svg>
@@ -647,6 +698,10 @@
     const hopperStatus = document.getElementById("hopperStatus");
     const statusPill = document.getElementById("statusPill");
     const outputBox = document.getElementById("outputBox");
+    const diagramCard = document.getElementById("diagramCard");
+    const diagramBox = document.getElementById("diagramBox");
+    const followupCard = document.getElementById("followupCard");
+    const followupList = document.getElementById("followupList");
     const citationList = document.getElementById("citationList");
 
     const alienForms = [
@@ -654,9 +709,8 @@
         subtitle: "Omnitrix Cinema Edition • Active Alien: XLR8 (Ultra-Fast Ingest)",
         title: "XLR8 — Kineceleran Speedster",
         desc: "Blazing fast repository fetch, chunking & persistent vector indexing.",
-        svg: `<svg width="66" height="66" viewBox="0 0 120 120">
+        svg: `<svg width="52" height="52" viewBox="0 0 120 120">
           <path d="M22 44 L44 26 L76 26 L92 48 L72 64 L40 60 Z" fill="#0ea5e9" stroke="#082f49" stroke-width="3"/>
-          <path d="M52 26 L44 10 L62 24 Z" fill="#38bdf8"/>
           <rect x="62" y="38" width="26" height="10" rx="4" fill="#39ff14"/>
           <path d="M46 64 L32 96 L52 98" stroke="#0284c7" stroke-width="7" fill="none" stroke-linecap="round"/>
           <path d="M64 64 L78 96 L96 98" stroke="#39ff14" stroke-width="7" fill="none" stroke-linecap="round"/>
@@ -665,30 +719,21 @@
       {
         subtitle: "Omnitrix Cinema Edition • Active Alien: Grey Matter (Deep Q&A)",
         title: "Grey Matter — Galvan Genius",
-        desc: "High-IQ reasoning across retrieved code snippets & architecture logic.",
-        svg: `<svg width="66" height="66" viewBox="0 0 120 120">
+        desc: "Architecture diagrams, Q&A & follow-up insights across code chunks.",
+        svg: `<svg width="52" height="52" viewBox="0 0 120 120">
           <ellipse cx="62" cy="42" rx="34" ry="26" fill="#94a3b8" stroke="#1e293b" stroke-width="3"/>
           <circle cx="76" cy="40" r="8" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
-          <circle cx="78" cy="40" r="3.5" fill="#0f172a"/>
-          <circle cx="90" cy="44" r="6.5" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
-          <circle cx="91" cy="44" r="3" fill="#0f172a"/>
           <ellipse cx="56" cy="76" rx="22" ry="15" fill="#cbd5e1" stroke="#1e293b" stroke-width="3"/>
-          <line x1="46" y1="90" x2="38" y2="106" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
-          <line x1="68" y1="90" x2="76" y2="106" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
         </svg>`
       },
       {
         subtitle: "Omnitrix Cinema Edition • Active Alien: Grasshopper Bug-Hunter",
         title: "Grasshopper — Agile Bug & Edge-Case Hunter",
-        desc: "Leaps straight to bugs, missing validation, and DOM/state edge cases.",
-        svg: `<svg width="66" height="66" viewBox="0 0 120 120">
-          <path d="M36 74 L12 104 L34 106" stroke="#39ff14" stroke-width="7" fill="none" stroke-linecap="round"/>
-          <path d="M72 74 L104 104 L82 107" stroke="#39ff14" stroke-width="7" fill="none" stroke-linecap="round"/>
+        desc: "Leaps straight to bugs, missing validation, and edge cases.",
+        svg: `<svg width="52" height="52" viewBox="0 0 120 120">
           <ellipse cx="58" cy="60" rx="30" ry="16" fill="#22c55e" stroke="#052e16" stroke-width="3"/>
           <circle cx="86" cy="40" r="16" fill="#4ade80" stroke="#052e16" stroke-width="3"/>
           <circle cx="92" cy="36" r="5" fill="#00f5d4"/>
-          <path d="M84 24 Q72 4 54 8" stroke="#39ff14" stroke-width="3.5" fill="none"/>
-          <path d="M92 25 Q104 4 118 10" stroke="#39ff14" stroke-width="3.5" fill="none"/>
         </svg>`
       }
     ];
@@ -698,13 +743,11 @@
     function setAlienMode(index) {
       modeIdx = index % alienForms.length;
       const form = alienForms[modeIdx];
-
       omniDial.classList.remove("transforming");
       transformFlash.classList.remove("active");
       void omniDial.offsetWidth;
       omniDial.classList.add("transforming");
       transformFlash.classList.add("active");
-
       alienSubtitle.textContent = form.subtitle;
       alienTitle.textContent = form.title;
       alienDesc.textContent = form.desc;
@@ -715,6 +758,7 @@
     setAlienMode(0);
     omniDial.addEventListener("click", () => setAlienMode(modeIdx + 1));
     pills.forEach((pill, idx) => pill.addEventListener("click", () => setAlienMode(idx)));
+    document.getElementById("pdfBtn").addEventListener("click", () => window.print());
 
     function escapeHtml(str) {
       return String(str)
@@ -728,10 +772,8 @@
       const lines = safe.split("\n");
       let html = "";
       for (const line of lines) {
-        if (line.startsWith("### ")) {
-          html += `<h3>${line.slice(4)}</h3>`;
-        } else if (line.startsWith("## ")) {
-          html += `<h3>${line.slice(3)}</h3>`;
+        if (line.startsWith("### ") || line.startsWith("## ")) {
+          html += `<h3>${line.replace(/^#{2,3}\s+/, "")}</h3>`;
         } else if (line.trim().startsWith("* ") || line.trim().startsWith("- ")) {
           const item = line.trim().slice(2).replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
           html += `<li>${item}</li>`;
@@ -745,6 +787,38 @@
         }
       }
       return html;
+    }
+
+    function renderDiagram(diagramText) {
+      if (diagramText && diagramText.trim()) {
+        diagramBox.textContent = diagramText.trim();
+        diagramCard.style.display = "block";
+      } else {
+        diagramCard.style.display = "none";
+      }
+    }
+
+    function renderFollowups(items) {
+      followupList.innerHTML = "";
+      if (!Array.isArray(items) || items.length === 0) {
+        followupCard.style.display = "none";
+        return;
+      }
+      items.forEach((qa) => {
+        const div = document.createElement("div");
+        div.className = "followup-item";
+        const qText = qa.question || "";
+        const aText = qa.answer || "";
+        div.innerHTML =
+          `<div class="followup-q">❓ ${escapeHtml(qText)}</div>` +
+          `<div class="followup-a">${escapeHtml(aText)}</div>`;
+        div.querySelector(".followup-q").addEventListener("click", () => {
+          document.getElementById("questionInput").value = qText;
+          document.getElementById("queryBtn").click();
+        });
+        followupList.appendChild(div);
+      });
+      followupCard.style.display = "block";
     }
 
     function renderCitations(items = []) {
@@ -786,7 +860,9 @@
         outputBox.innerHTML = "<p>⚠️ Please enter a public GitHub repository URL first.</p>";
         return;
       }
-      startChase("🐱 Tom chasing repo packets across GitHub!", "🦗 Grasshopper: Indexing chunks...");
+      diagramCard.style.display = "none";
+      followupCard.style.display = "none";
+      startChase("🐱 Tom chasing repo packets!", "🦗 Grasshopper: Indexing chunks...");
       outputBox.innerHTML = "<p>⚡ XLR8 sprinting through repository files...</p>";
       try {
         const res = await fetch("/ingest", {
@@ -798,14 +874,13 @@
         if (!res.ok) throw new Error(data.detail || "Ingest failed");
         document.getElementById("repoSlug").value = data.repo_slug;
         outputBox.innerHTML =
-          `<h3>✅ Repository Indexed & Saved to Disk</h3>` +
+          `<h3>✅ Repository Indexed</h3>` +
           `<p><b>Repo Slug:</b> <code>${escapeHtml(data.repo_slug)}</code></p>` +
-          `<p><b>Branch:</b> ${escapeHtml(data.branch)} • <b>Files:</b> ${data.file_count} • <b>Chunks:</b> ${data.chunk_count}</p>` +
-          `<p><b>Languages:</b> <code>${escapeHtml(JSON.stringify(data.languages))}</code></p>`;
-        stopChase("🧀 Jerry escaped with all chunks saved!", "🦗 Grasshopper: Index locked on disk");
+          `<p><b>Branch:</b> ${escapeHtml(data.branch)} • <b>Files:</b> ${data.file_count} • <b>Chunks:</b> ${data.chunk_count}</p>`;
+        stopChase("🧀 Jerry saved all chunks!", "🦗 Grasshopper: Index ready");
       } catch (err) {
         outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
-        stopChase("💥 Tom crashed into a wall!", "🦗 Grasshopper: Error detected", "Error");
+        stopChase("💥 Ingest error!", "🦗 Grasshopper: Check URL", "Error");
       }
     });
 
@@ -814,11 +889,11 @@
       const repo_slug = document.getElementById("repoSlug").value.trim();
       const question = document.getElementById("questionInput").value.trim();
       if (!repo_slug || !question) {
-        outputBox.innerHTML = "<p>⚠️ Please ingest a repository (or enter a Repo Slug) and type your question.</p>";
+        outputBox.innerHTML = "<p>⚠️ Enter Repo Slug and question first.</p>";
         return;
       }
-      startChase("🐱 Tom chasing vectors while Grey Matter thinks!", "🦗 Grasshopper: Tracing logic...");
-      outputBox.innerHTML = "<p>🧠 Grey Matter analyzing retrieved code chunks...</p>";
+      startChase("🐱 Tom & Grey Matter working!", "🦗 Grasshopper: Tracing flow...");
+      outputBox.innerHTML = "<p>🧠 Grey Matter building answer, diagram & follow-ups...</p>";
       try {
         const res = await fetch("/query", {
           method: "POST",
@@ -827,12 +902,14 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Query failed");
-        outputBox.innerHTML = formatMarkdownLite(data.answer || JSON.stringify(data, null, 2));
-        renderCitations(data.sources || data.citations || []);
-        stopChase("🧀 Jerry delivered the answer cleanly!", "🦗 Grasshopper: Logic verified");
+        outputBox.innerHTML = formatMarkdownLite(data.answer || "");
+        renderDiagram(data.architecture_diagram || "");
+        renderFollowups(data.follow_up_qa || []);
+        renderCitations(data.sources || []);
+        stopChase("🧀 Ready! Tap Save PDF anytime.", "🦗 Grasshopper: Flow mapped");
       } catch (err) {
         outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
-        stopChase("💥 Query stumbled!", "🦗 Grasshopper: Check repo slug", "Error");
+        stopChase("💥 Query failed!", "🦗 Grasshopper: Retry", "Error");
       }
     });
 
@@ -841,11 +918,13 @@
       const repo_slug = document.getElementById("repoSlug").value.trim();
       const focus = document.getElementById("focusInput").value.trim() || "bugs, edge cases, security";
       if (!repo_slug) {
-        outputBox.innerHTML = "<p>⚠️ Please ingest a repository (or enter a Repo Slug) first.</p>";
+        outputBox.innerHTML = "<p>⚠️ Enter Repo Slug first.</p>";
         return;
       }
-      startChase("🐱 Tom & Grasshopper hunting bugs!", "🦗 Grasshopper: Scanning edge cases...");
-      outputBox.innerHTML = "<p>🦗 Grasshopper leaping through code for bugs & edge cases...</p>";
+      diagramCard.style.display = "none";
+      followupCard.style.display = "none";
+      startChase("🐱 Tom & Grasshopper hunting bugs!", "🦗 Grasshopper: Scanning code...");
+      outputBox.innerHTML = "<p>🦗 Grasshopper scanning code for bugs & edge cases...</p>";
       try {
         const res = await fetch("/review", {
           method: "POST",
@@ -854,12 +933,12 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Review failed");
-        outputBox.innerHTML = formatMarkdownLite(data.review || JSON.stringify(data, null, 2));
-        renderCitations(data.files_inspected || data.sources || []);
-        stopChase("🧀 Bugs caught & reported on set!", "🦗 Grasshopper: Hunt complete");
+        outputBox.innerHTML = formatMarkdownLite(data.review || "");
+        renderCitations(data.sources || []);
+        stopChase("🧀 Review complete!", "🦗 Grasshopper: Scan done");
       } catch (err) {
         outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
-        stopChase("💥 Review hit a snag!", "🦗 Grasshopper: Retry scan", "Error");
+        stopChase("💥 Review error!", "🦗 Grasshopper: Retry", "Error");
       }
     });
   </script>
