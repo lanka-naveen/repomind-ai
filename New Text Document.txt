@@ -1,0 +1,14 @@
+repomind-ai/
+├── backend/
+│   ├── app/
+│   │   ├── main.py              # FastAPI entry point
+│   │   ├── config.py            # Environment settings
+│   │   ├── ingestion/           # GitHub fetcher & code chunker
+│   │   ├── rag/                 # SentenceTransformers + ChromaDB
+│   │   ├── agents/              # LangGraph multi-agent nodes
+│   │   └── evaluation/          # Retrieval & latency metrics
+│   ├── tests/                   # Pytest unit & integration tests
+│   ├── data/                    # SQLite DB & local ChromaDB store
+│   └── requirements.txt
+├── frontend/                    # React UI (Phase 5 lo add chedhdham)
+└── README.md

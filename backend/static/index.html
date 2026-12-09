@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepoMind AI — Omnitrix Cinema Edition</title>
+  <style>
+    :root {
+      --bg-dark: #060911;
+      --panel-bg: rgba(13, 20, 36, 0.88);
+      --omni-green: #39ff14;
+      --omni-cyan: #00f5d4;
+      --chase-amber: #ffb703;
+      --chase-coral: #ff595e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 12% 12%, #0e2e1f 0%, #070c18 45%, #04060c 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 105px;
+    }
+
+    /* Animated Cyber Cinema Grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(57, 255, 20, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 212, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      animation: gridDrift 18s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes gridDrift {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 44px 44px, 44px 44px; }
+    }
+
+    /* Omnitrix Transform Flash Overlay */
+    .transform-flash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, rgba(57, 255, 20, 0.34) 0%, rgba(57, 255, 20, 0) 68%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .transform-flash.active {
+      animation: omniFlash 0.55s ease-out;
+    }
+
+    @keyframes omniFlash {
+      0% { opacity: 0.95; transform: scale(0.85); }
+      100% { opacity: 0; transform: scale(1.25); }
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Top Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: var(--panel-bg);
+      border: 1px solid rgba(57, 255, 20, 0.35);
+      border-radius: 22px;
+      padding: 18px 24px;
+      box-shadow: 0 0 36px rgba(57, 255, 20, 0.14);
+      backdrop-filter: blur(14px);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .omnitrix-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #08111a;
+      border: 3px solid var(--omni-green);
+      box-shadow: 0 0 22px rgba(57, 255, 20, 0.65), inset 0 0 14px rgba(57, 255, 20, 0.45);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    .omnitrix-btn:hover {
+      transform: scale(1.1) rotate(90deg);
+      box-shadow: 0 0 34px rgba(57, 255, 20, 0.95);
+    }
+
+    .omnitrix-btn.transforming {
+      animation: omniSpin 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes omniSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.24); box-shadow: 0 0 45px #39ff14; }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .brand-title h1 {
+      font-size: 1.6rem;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #ffffff, var(--omni-green), var(--omni-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-title p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .alien-modes {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .alien-pill {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .alien-pill:hover {
+      border-color: var(--omni-green);
+      color: #fff;
+    }
+
+    .alien-pill.active {
+      border-color: var(--omni-green);
+      color: #031207;
+      background: var(--omni-green);
+      box-shadow: 0 0 18px rgba(57, 255, 20, 0.6);
+      transform: translateY(-2px);
+    }
+
+    /* Alien Character Showcase Stage */
+    .alien-stage {
+      background: linear-gradient(135deg, rgba(16, 36, 28, 0.82), rgba(11, 18, 34, 0.92));
+      border: 1px solid rgba(57, 255, 20, 0.3);
+      border-radius: 20px;
+      padding: 14px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: inset 0 0 24px rgba(57, 255, 20, 0.06);
+    }
+
+    .alien-character-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .alien-svg-wrap {
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
+      background: rgba(5, 10, 18, 0.85);
+      border: 1.5px solid rgba(57, 255, 20, 0.45);
+      display: grid;
+      place-items: center;
+      animation: heroFloat 2.6s ease-in-out infinite;
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.03); }
+    }
+
+    .alien-meta h3 {
+      font-size: 1.05rem;
+      color: var(--omni-green);
+    }
+
+    .alien-meta p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .hopper-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(7, 13, 24, 0.9);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      color: var(--omni-cyan);
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel-bg);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(57, 255, 20, 0.42);
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(57, 255, 20, 0.14);
+      color: var(--omni-green);
+      border: 1px solid rgba(57, 255, 20, 0.35);
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: rgba(5, 9, 18, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--omni-green);
+      box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.16);
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    button.action-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    button.action-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    button.action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-ingest {
+      background: linear-gradient(135deg, #39ff14, #00c853);
+      color: #031207;
+      box-shadow: 0 6px 20px rgba(57, 255, 20, 0.32);
+    }
+
+    .btn-query {
+      background: linear-gradient(135deg, #00f5d4, #00bbf9);
+      color: #04131c;
+      box-shadow: 0 6px 20px rgba(0, 245, 212, 0.3);
+    }
+
+    .btn-review {
+      background: linear-gradient(135deg, #ffb703, #fb8500);
+      color: #1c0d02;
+      box-shadow: 0 6px 20px rgba(255, 183, 3, 0.32);
+    }
+
+    /* Formatted Output Box */
+    .output-box {
+      background: rgba(5, 9, 18, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 18px;
+      min-height: 310px;
+      max-height: 540px;
+      overflow-y: auto;
+      line-height: 1.65;
+      font-size: 0.93rem;
+    }
+
+    .output-box h3 {
+      color: var(--omni-cyan);
+      margin: 12px 0 6px;
+      font-size: 1.02rem;
+    }
+
+    .output-box p {
+      margin-bottom: 8px;
+    }
+
+    .output-box li {
+      margin-left: 20px;
+      margin-bottom: 6px;
+    }
+
+    .output-box code {
+      background: rgba(57, 255, 20, 0.12);
+      color: var(--omni-green);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 0.86rem;
+    }
+
+    .citation-list {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .citation-item {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      border-left: 3px solid var(--omni-green);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      color: var(--omni-cyan);
+      font-family: Consolas, monospace;
+    }
+
+    /* Tom & Jerry Cartoon Chase Footer Track */
+    .chase-stage {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 76px;
+      background: linear-gradient(180deg, rgba(8, 14, 26, 0.92), #04070d);
+      border-top: 2px dashed rgba(255, 183, 3, 0.45);
+      z-index: 20;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+    }
+
+    .chase-status {
+      font-size: 0.82rem;
+      color: var(--chase-amber);
+      font-weight: 700;
+      z-index: 3;
+      background: rgba(6, 10, 18, 0.94);
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 183, 3, 0.4);
+      white-space: nowrap;
+    }
+
+    .tom-actor, .jerry-actor, .dust-cloud {
+      position: absolute;
+      bottom: 8px;
+      pointer-events: none;
+    }
+
+    .dust-cloud {
+      font-size: 1.1rem;
+      opacity: 0;
+      bottom: 14px;
+    }
+
+    .chase-active .tom-actor {
+      animation: tomRunTrack 2.8s linear infinite;
+    }
+
+    .chase-active .jerry-actor {
+      animation: jerryRunTrack 2.8s linear infinite;
+    }
+
+    .chase-active .dust-cloud {
+      animation: dustTrail 0.65s ease-out infinite;
+    }
+
+    .chase-active .leg-a {
+      transform-origin: top center;
+      animation: legSwingA 0.22s ease-in-out infinite alternate;
+    }
+
+    .chase-active .leg-b {
+      transform-origin: top center;
+      animation: legSwingB 0.22s ease-in-out infinite alternate;
+    }
+
+    @keyframes tomRunTrack {
+      0% { left: 16%; transform: translateY(0) rotate(-3deg); }
+      50% { left: 52%; transform: translateY(-7px) rotate(3deg); }
+      100% { left: 86%; transform: translateY(0) rotate(-3deg); }
+    }
+
+    @keyframes jerryRunTrack {
+      0% { left: 26%; transform: translateY(-4px); }
+      50% { left: 63%; transform: translateY(0); }
+      100% { left: 96%; transform: translateY(-4px); }
+    }
+
+    @keyframes dustTrail {
+      0% { opacity: 0.85; left: 22%; transform: scale(0.7); }
+      100% { opacity: 0; left: 14%; transform: scale(1.7) translateY(-10px); }
+    }
+
+    @keyframes legSwingA {
+      from { transform: rotate(-28deg); }
+      to { transform: rotate(28deg); }
+    }
+
+    @keyframes legSwingB {
+      from { transform: rotate(28deg); }
+      to { transform: rotate(-28deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="transform-flash" id="transformFlash"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <button class="omnitrix-btn" id="omniDial" title="Click to transform Alien Form!">
+          <svg width="44" height="44" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="44" fill="#09131c" stroke="#39ff14" stroke-width="6"/>
+            <polygon points="22,18 78,18 50,50" fill="#39ff14"/>
+            <polygon points="22,82 78,82 50,50" fill="#39ff14"/>
+          </svg>
+        </button>
+        <div class="brand-title">
+          <h1>RepoMind AI</h1>
+          <p id="alienSubtitle">Omnitrix Cinema Edition • Active Alien: XLR8 (Ultra-Fast Ingest)</p>
+        </div>
+      </div>
+
+      <div class="alien-modes">
+        <div class="alien-pill active" data-mode="0">⚡ XLR8 • Ingest</div>
+        <div class="alien-pill" data-mode="1">🧠 Grey Matter • Query</div>
+        <div class="alien-pill" data-mode="2">🦗 Grasshopper • Review</div>
+      </div>
+    </header>
+
+    <!-- Ben 10 Alien + Grasshopper Showcase Bar -->
+    <div class="alien-stage">
+      <div class="alien-character-box">
+        <div class="alien-svg-wrap" id="alienArtwork"></div>
+        <div class="alien-meta">
+          <h3 id="alienTitle">XLR8 — Kineceleran Speedster</h3>
+          <p id="alienDesc">Blazing fast repository fetch, chunking & persistent vector indexing.</p>
+        </div>
+      </div>
+
+      <div class="hopper-badge">
+        <!-- Detailed Cartoon Grasshopper SVG -->
+        <svg width="46" height="38" viewBox="0 0 120 95">
+          <path d="M36 62 L14 86 L34 88" stroke="#39ff14" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M68 62 L98 86 L76 89" stroke="#39ff14" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="56" cy="52" rx="28" ry="14" fill="#22c55e" stroke="#052e16" stroke-width="3"/>
+          <circle cx="82" cy="36" r="14" fill="#4ade80" stroke="#052e16" stroke-width="3"/>
+          <circle cx="87" cy="32" r="4.5" fill="#00f5d4"/>
+          <path d="M80 22 Q70 5 54 8" stroke="#39ff14" stroke-width="3" fill="none"/>
+          <path d="M88 23 Q98 5 114 9" stroke="#39ff14" stroke-width="3" fill="none"/>
+        </svg>
+        <div>
+          <div style="font-weight:700;">Grasshopper Bug-Scout</div>
+          <div id="hopperStatus" style="font-size:0.74rem;color:#94a3b8;">Leaping across code chunks</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>
+          <span>1. Repository & Alien Controls</span>
+          <span class="badge">Disk Index Ready</span>
+        </h2>
+
+        <label for="repoUrl">GitHub Repository URL</label>
+        <input id="repoUrl" type="text" value="https://github.com/lanka-naveen/blackjack-game-javascript.git" />
+
+        <div class="btn-row">
+          <button class="action-btn btn-ingest" id="ingestBtn">⚡ XLR8 Ingest Repo</button>
+        </div>
+
+        <label for="repoSlug">Repository Slug (Persisted on Disk)</label>
+        <input id="repoSlug" type="text" value="lanka-naveen_blackjack-game-javascript" />
+
+        <label for="questionInput">Ask Grey Matter About Your Code</label>
+        <textarea id="questionInput">How are card values, Ace handling, and dealer turn logic implemented?</textarea>
+
+        <label for="focusInput">Grasshopper Review Focus</label>
+        <input id="focusInput" type="text" value="bugs, edge cases, DOM event handling" />
+
+        <div class="btn-row">
+          <button class="action-btn btn-query" id="queryBtn">🧠 Ask Grey Matter</button>
+          <button class="action-btn btn-review" id="reviewBtn">🦗 Grasshopper Review</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>2. Cinema Intelligence Output</span>
+          <span class="badge" id="statusPill">Idle</span>
+        </h2>
+        <div class="output-box" id="outputBox">Ready! Click an Omnitrix mode, <b>Ask Grey Matter</b>, or <b>Grasshopper Review</b> to start the show.</div>
+        <div class="citation-list" id="citationList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tom & Jerry Cartoon Chase Footer -->
+  <div class="chase-stage" id="chaseStage">
+    <div class="chase-status" id="chaseStatus">🎬 Tom & Jerry ready on set!</div>
+    <div class="dust-cloud">💨</div>
+
+    <!-- Cartoon TOM SVG -->
+    <div class="tom-actor" style="left: 18%;">
+      <svg width="62" height="50" viewBox="0 0 140 110">
+        <path d="M22 72 Q4 52 14 34" stroke="#64748b" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <ellipse cx="48" cy="70" rx="26" ry="18" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+        <ellipse cx="50" cy="73" rx="15" ry="10" fill="#cbd5e1"/>
+        <circle cx="84" cy="54" r="22" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+        <polygon points="68,36 64,14 80,32" fill="#64748b" stroke="#1e293b" stroke-width="2.5"/>
+        <polygon points="92,33 102,14 104,36" fill="#64748b" stroke="#1e293b" stroke-width="2.5"/>
+        <ellipse cx="90" cy="49" rx="5" ry="6" fill="#fef08a" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="92" cy="49" r="2.5" fill="#0f172a"/>
+        <ellipse cx="96" cy="58" rx="10" ry="7" fill="#f1f5f9"/>
+        <polygon points="95,53 101,53 98,57" fill="#fb7185"/>
+        <line x1="88" y1="57" x2="72" y2="55" stroke="#0f172a" stroke-width="2"/>
+        <line x1="88" y1="60" x2="72" y2="63" stroke="#0f172a" stroke-width="2"/>
+        <rect class="leg-a" x="34" y="84" width="8" height="16" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
+        <rect class="leg-b" x="56" y="84" width="8" height="16" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- Cartoon JERRY SVG -->
+    <div class="jerry-actor" style="left: 27%;">
+      <svg width="46" height="38" viewBox="0 0 110 90">
+        <path d="M20 62 Q4 48 10 32" stroke="#f472b6" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="42" cy="58" rx="18" ry="13" fill="#a16207" stroke="#451a03" stroke-width="2.5"/>
+        <circle cx="56" cy="30" r="13" fill="#a16207" stroke="#451a03" stroke-width="2.5"/>
+        <circle cx="56" cy="30" r="8" fill="#f9a8d4"/>
+        <circle cx="66" cy="46" r="15" fill="#a16207" stroke="#451a03" stroke-width="2.5"/>
+        <circle cx="72" cy="43" r="3.5" fill="#fff"/>
+        <circle cx="73" cy="43" r="1.8" fill="#000"/>
+        <circle cx="81" cy="47" r="2.5" fill="#1c1917"/>
+        <rect class="leg-b" x="32" y="68" width="6" height="11" rx="3" fill="#a16207" stroke="#451a03" stroke-width="2"/>
+        <rect class="leg-a" x="48" y="68" width="6" height="11" rx="3" fill="#a16207" stroke="#451a03" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const omniDial = document.getElementById("omniDial");
+    const transformFlash = document.getElementById("transformFlash");
+    const alienSubtitle = document.getElementById("alienSubtitle");
+    const alienArtwork = document.getElementById("alienArtwork");
+    const alienTitle = document.getElementById("alienTitle");
+    const alienDesc = document.getElementById("alienDesc");
+    const pills = document.querySelectorAll(".alien-pill");
+    const chaseStage = document.getElementById("chaseStage");
+    const chaseStatus = document.getElementById("chaseStatus");
+    const hopperStatus = document.getElementById("hopperStatus");
+    const statusPill = document.getElementById("statusPill");
+    const outputBox = document.getElementById("outputBox");
+    const citationList = document.getElementById("citationList");
+
+    const alienForms = [
+      {
+        subtitle: "Omnitrix Cinema Edition • Active Alien: XLR8 (Ultra-Fast Ingest)",
+        title: "XLR8 — Kineceleran Speedster",
+        desc: "Blazing fast repository fetch, chunking & persistent vector indexing.",
+        svg: `<svg width="66" height="66" viewBox="0 0 120 120">
+          <path d="M22 44 L44 26 L76 26 L92 48 L72 64 L40 60 Z" fill="#0ea5e9" stroke="#082f49" stroke-width="3"/>
+          <path d="M52 26 L44 10 L62 24 Z" fill="#38bdf8"/>
+          <rect x="62" y="38" width="26" height="10" rx="4" fill="#39ff14"/>
+          <path d="M46 64 L32 96 L52 98" stroke="#0284c7" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M64 64 L78 96 L96 98" stroke="#39ff14" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        subtitle: "Omnitrix Cinema Edition • Active Alien: Grey Matter (Deep Q&A)",
+        title: "Grey Matter — Galvan Genius",
+        desc: "High-IQ reasoning across retrieved code snippets & architecture logic.",
+        svg: `<svg width="66" height="66" viewBox="0 0 120 120">
+          <ellipse cx="62" cy="42" rx="34" ry="26" fill="#94a3b8" stroke="#1e293b" stroke-width="3"/>
+          <circle cx="76" cy="40" r="8" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="78" cy="40" r="3.5" fill="#0f172a"/>
+          <circle cx="90" cy="44" r="6.5" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="91" cy="44" r="3" fill="#0f172a"/>
+          <ellipse cx="56" cy="76" rx="22" ry="15" fill="#cbd5e1" stroke="#1e293b" stroke-width="3"/>
+          <line x1="46" y1="90" x2="38" y2="106" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="68" y1="90" x2="76" y2="106" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        subtitle: "Omnitrix Cinema Edition • Active Alien: Grasshopper Bug-Hunter",
+        title: "Grasshopper — Agile Bug & Edge-Case Hunter",
+        desc: "Leaps straight to bugs, missing validation, and DOM/state edge cases.",
+        svg: `<svg width="66" height="66" viewBox="0 0 120 120">
+          <path d="M36 74 L12 104 L34 106" stroke="#39ff14" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M72 74 L104 104 L82 107" stroke="#39ff14" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <ellipse cx="58" cy="60" rx="30" ry="16" fill="#22c55e" stroke="#052e16" stroke-width="3"/>
+          <circle cx="86" cy="40" r="16" fill="#4ade80" stroke="#052e16" stroke-width="3"/>
+          <circle cx="92" cy="36" r="5" fill="#00f5d4"/>
+          <path d="M84 24 Q72 4 54 8" stroke="#39ff14" stroke-width="3.5" fill="none"/>
+          <path d="M92 25 Q104 4 118 10" stroke="#39ff14" stroke-width="3.5" fill="none"/>
+        </svg>`
+      }
+    ];
+
+    let modeIdx = 0;
+
+    function setAlienMode(index) {
+      modeIdx = index % alienForms.length;
+      const form = alienForms[modeIdx];
+
+      omniDial.classList.remove("transforming");
+      transformFlash.classList.remove("active");
+      void omniDial.offsetWidth;
+      omniDial.classList.add("transforming");
+      transformFlash.classList.add("active");
+
+      alienSubtitle.textContent = form.subtitle;
+      alienTitle.textContent = form.title;
+      alienDesc.textContent = form.desc;
+      alienArtwork.innerHTML = form.svg;
+      pills.forEach((p, idx) => p.classList.toggle("active", idx === modeIdx));
+    }
+
+    setAlienMode(0);
+    omniDial.addEventListener("click", () => setAlienMode(modeIdx + 1));
+    pills.forEach((pill, idx) => pill.addEventListener("click", () => setAlienMode(idx)));
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function formatMarkdownLite(raw) {
+      const safe = escapeHtml(raw || "");
+      const lines = safe.split("\n");
+      let html = "";
+      for (const line of lines) {
+        if (line.startsWith("### ")) {
+          html += `<h3>${line.slice(4)}</h3>`;
+        } else if (line.startsWith("## ")) {
+          html += `<h3>${line.slice(3)}</h3>`;
+        } else if (line.trim().startsWith("* ") || line.trim().startsWith("- ")) {
+          const item = line.trim().slice(2).replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
+          html += `<li>${item}</li>`;
+        } else if (line.trim() === "") {
+          html += "<br/>";
+        } else {
+          const formatted = line
+            .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")
+            .replace(/`([^`]+)`/g, "<code>$1</code>");
+          html += `<p>${formatted}</p>`;
+        }
+      }
+      return html;
+    }
+
+    function renderCitations(items = []) {
+      citationList.innerHTML = "";
+      if (!Array.isArray(items) || items.length === 0) return;
+      items.forEach((src) => {
+        const div = document.createElement("div");
+        div.className = "citation-item";
+        if (typeof src === "string") {
+          div.textContent = `📄 ${src}`;
+        } else if (src && typeof src === "object") {
+          const path = src.file_path || src.file || src.path || "source";
+          const lines = src.start_line ? ` (Lines ${src.start_line}–${src.end_line})` : "";
+          div.textContent = `📄 ${path}${lines}`;
+        }
+        citationList.appendChild(div);
+      });
+    }
+
+    function startChase(chaseMsg, hopperMsg) {
+      chaseStage.classList.add("chase-active");
+      chaseStatus.textContent = chaseMsg;
+      hopperStatus.textContent = hopperMsg;
+      statusPill.textContent = "Running...";
+      citationList.innerHTML = "";
+    }
+
+    function stopChase(chaseMsg, hopperMsg, pill = "200 OK") {
+      chaseStage.classList.remove("chase-active");
+      chaseStatus.textContent = chaseMsg;
+      hopperStatus.textContent = hopperMsg;
+      statusPill.textContent = pill;
+    }
+
+    document.getElementById("ingestBtn").addEventListener("click", async () => {
+      setAlienMode(0);
+      const repo_url = document.getElementById("repoUrl").value.trim();
+      startChase("🐱 Tom chasing repo packets across GitHub!", "🦗 Grasshopper: Indexing chunks...");
+      outputBox.innerHTML = "<p>⚡ XLR8 sprinting through repository files...</p>";
+      try {
+        const res = await fetch("/ingest", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ repo_url, max_files: 40 })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Ingest failed");
+        document.getElementById("repoSlug").value = data.repo_slug;
+        outputBox.innerHTML =
+          `<h3>✅ Repository Indexed & Saved to Disk</h3>` +
+          `<p><b>Repo Slug:</b> <code>${escapeHtml(data.repo_slug)}</code></p>` +
+          `<p><b>Branch:</b> ${escapeHtml(data.branch)} • <b>Files:</b> ${data.file_count} • <b>Chunks:</b> ${data.chunk_count}</p>` +
+          `<p><b>Languages:</b> <code>${escapeHtml(JSON.stringify(data.languages))}</code></p>`;
+        stopChase("🧀 Jerry escaped with all chunks saved!", "🦗 Grasshopper: Index locked on disk");
+      } catch (err) {
+        outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
+        stopChase("💥 Tom crashed into a wall!", "🦗 Grasshopper: Error detected", "Error");
+      }
+    });
+
+    document.getElementById("queryBtn").addEventListener("click", async () => {
+      setAlienMode(1);
+      const repo_slug = document.getElementById("repoSlug").value.trim();
+      const question = document.getElementById("questionInput").value.trim();
+      startChase("🐱 Tom chasing vectors while Grey Matter thinks!", "🦗 Grasshopper: Tracing logic...");
+      outputBox.innerHTML = "<p>🧠 Grey Matter analyzing retrieved code chunks...</p>";
+      try {
+        const res = await fetch("/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ repo_slug, question, top_k: 4 })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Query failed");
+        outputBox.innerHTML = formatMarkdownLite(data.answer || JSON.stringify(data, null, 2));
+        renderCitations(data.sources || data.citations || []);
+        stopChase("🧀 Jerry delivered the answer cleanly!", "🦗 Grasshopper: Logic verified");
+      } catch (err) {
+        outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
+        stopChase("💥 Query stumbled!", "🦗 Grasshopper: Check repo slug", "Error");
+      }
+    });
+
+    document.getElementById("reviewBtn").addEventListener("click", async () => {
+      setAlienMode(2);
+      const repo_slug = document.getElementById("repoSlug").value.trim();
+      const focus = document.getElementById("focusInput").value.trim();
+      startChase("🐱 Tom & Grasshopper hunting bugs!", "🦗 Grasshopper: Scanning edge cases...");
+      outputBox.innerHTML = "<p>🦗 Grasshopper leaping through code for bugs & edge cases...</p>";
+      try {
+        const res = await fetch("/review", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ repo_slug, focus, top_k: 6 })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Review failed");
+        outputBox.innerHTML = formatMarkdownLite(data.review || JSON.stringify(data, null, 2));
+        renderCitations(data.files_inspected || data.sources || []);
+        stopChase("🧀 Bugs caught & reported on set!", "🦗 Grasshopper: Hunt complete");
+      } catch (err) {
+        outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
+        stopChase("💥 Review hit a snag!", "🦗 Grasshopper: Retry scan", "Error");
+      }
+    });
+  </script>
+</body>
+</html>

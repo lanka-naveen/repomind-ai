@@ -1,0 +1,41 @@
+﻿# Secrets & environment files
+.env
+backend/.env
+*.env
+
+# Generated vector indexes & cache
+data/
+backend/data/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments & embedded Python runtime files
+.venv/
+backend/.venv/
+venv/
+Lib/
+Scripts/
+DLLs/
+Include/
+include/
+libs/
+tcl/
+Doc/
+abi3t-compat/
+python.exe
+pythonw.exe
+python3*.dll
+python3*.pdb
+vcruntime*.dll
+LICENSE
+NEWS
+
+# Editor & OS files
+.vscode/
+.idea/
+*.log
+
+*.pdb
+LICENSE.txt
+NEWS.txt
