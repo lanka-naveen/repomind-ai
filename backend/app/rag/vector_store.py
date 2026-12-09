@@ -13,6 +13,18 @@ from app.config import DATA_DIR, EMBEDDING_MODEL, GEMINI_API_KEY
 from app.ingestion.github_fetcher import RepoFile
 
 
+DEFAULT_EMBEDDING_MODEL = "models/gemini-embedding-001"
+
+
+def _normalize_embedding_model(model_name: Optional[str]) -> str:
+    cleaned = (model_name or "").strip().strip('"').strip("'")
+    if not cleaned or "/" not in cleaned and not cleaned.startswith("gemini-"):
+        return DEFAULT_EMBEDDING_MODEL
+    if cleaned.startswith("models/"):
+        return cleaned
+    return f"models/{cleaned}"
+
+
 @dataclass
 class CodeChunk:
     chunk_id: str
@@ -26,11 +38,11 @@ class CodeVectorStore:
     def __init__(
         self,
         api_key: str = GEMINI_API_KEY,
-        embedding_model: str = EMBEDDING_MODEL or "gemini-embedding-001",
+        embedding_model: str = EMBEDDING_MODEL or DEFAULT_EMBEDDING_MODEL,
         index_root: Path = DATA_DIR / "indexes",
     ) -> None:
-        self.api_key = api_key
-        self.embedding_model = embedding_model
+        self.api_key = (api_key or "").strip()
+        self.embedding_model = _normalize_embedding_model(embedding_model)
         self.index_root = Path(index_root)
         self.index_root.mkdir(parents=True, exist_ok=True)
         self._client: Optional[genai.Client] = None
@@ -40,7 +52,7 @@ class CodeVectorStore:
 
     def _get_client(self) -> genai.Client:
         if not self.api_key:
-            raise ValueError("GEMINI_API_KEY is missing. Set it in E:\\repomind-ai\\backend\\.env")
+            raise ValueError("GEMINI_API_KEY is missing. Set it in Environment Variables or backend/.env")
         if self._client is None:
             self._client = genai.Client(api_key=self.api_key)
         return self._client
@@ -92,13 +104,17 @@ class CodeVectorStore:
         vectors: List[List[float]] = []
         batch_size = 32
         for i in range(0, len(texts), batch_size):
-            batch = texts[i : i + batch_size]
+            batch = [t for t in texts[i : i + batch_size] if t and t.strip()]
+            if not batch:
+                continue
             res = client.models.embed_content(
                 model=self.embedding_model,
                 contents=batch,
             )
             for emb in res.embeddings:
                 vectors.append(list(emb.values))
+        if not vectors:
+            return np.zeros((0, 0), dtype=np.float32)
         arr = np.array(vectors, dtype=np.float32)
         norms = np.linalg.norm(arr, axis=1, keepdims=True) + 1e-12
         return arr / norms
@@ -143,7 +159,10 @@ class CodeVectorStore:
     def search(self, query: str, top_k: int = 4) -> List[Dict[str, Any]]:
         if not self.chunks or self.embeddings is None or self.embeddings.size == 0:
             return []
-        q_vec = self._embed_texts([query])[0]
+        q_vecs = self._embed_texts([query])
+        if q_vecs.size == 0:
+            return []
+        q_vec = q_vecs[0]
         scores = self.embeddings @ q_vec
         top_indices = np.argsort(-scores)[:top_k]
         results: List[Dict[str, Any]] = []
