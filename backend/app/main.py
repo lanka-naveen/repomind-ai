@@ -15,7 +15,7 @@ from app.config import DATA_DIR, EMBEDDING_MODEL, GEMINI_API_KEY, GEMINI_MODEL
 from app.ingestion.github_fetcher import fetch_repository_files
 from app.rag.vector_store import CodeVectorStore
 
-app = FastAPI(title="RepoMind AI", version="1.2.0")
+app = FastAPI(title="RepoMind AI", version="1.2.1")
 
 app.add_middleware(
     CORSMiddleware,
@@ -190,6 +190,7 @@ def query_repository(payload: QueryRequest) -> Dict[str, Any]:
         raise HTTPException(status_code=404, detail=f"Index not found for repo_slug '{slug}'. Ingest it first.")
     try:
         matches = store.search(payload.question.strip(), top_k=payload.top_k)
+        chunks_list = matches if isinstance(matches, list) else []
         structured_prompt = (
             f"{payload.question.strip()}\n\n"
             "Return your response as valid JSON with keys:\n"
@@ -200,12 +201,11 @@ def query_repository(payload: QueryRequest) -> Dict[str, Any]:
         )
         result = agent.answer_question(
             question=structured_prompt,
-            retrieved_chunks=matches,
-            repo_slug=slug,
+            chunks=chunks_list,
         )
         raw_ans = result.get("answer") if isinstance(result, dict) else str(result)
         enriched = _build_enriched_response(raw_ans, slug, payload.question.strip())
-        sources = result.get("sources") if isinstance(result, dict) and result.get("sources") else matches
+        sources = result.get("sources") if isinstance(result, dict) and result.get("sources") else chunks_list
         return {
             "repo_slug": slug,
             "answer": enriched["answer"],
@@ -223,14 +223,24 @@ def review_repository(payload: ReviewRequest) -> Dict[str, Any]:
     if not store.load_index(slug):
         raise HTTPException(status_code=404, detail=f"Index not found for repo_slug '{slug}'. Ingest it first.")
     try:
-        matches = store.search(f"code review focus: {payload.focus}", top_k=payload.top_k)
-        result = agent.review_code(
-            focus=payload.focus.strip(),
-            retrieved_chunks=matches,
-            repo_slug=slug,
-        )
+        focus_text = payload.focus.strip() or "bugs, edge cases, security"
+        matches = store.search(f"code review focus: {focus_text}", top_k=payload.top_k)
+        chunks_list = matches if isinstance(matches, list) else []
+        if focus_text and chunks_list:
+            tagged_chunks = [
+                {
+                    **c,
+                    "content": f"[Review Focus: {focus_text}]\n{c.get('content', '')}",
+                }
+                if isinstance(c, dict)
+                else c
+                for c in chunks_list
+            ]
+        else:
+            tagged_chunks = chunks_list
+        result = agent.review_code(chunks=tagged_chunks)
         review_text = result.get("review") if isinstance(result, dict) else str(result)
-        sources = result.get("files_inspected") or result.get("sources") or matches
+        sources = result.get("files_inspected") or result.get("sources") or chunks_list
         return {
             "repo_slug": slug,
             "review": review_text,
