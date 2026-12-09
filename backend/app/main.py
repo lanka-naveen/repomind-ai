@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 
 from app.agents.graph import RepoMindAgent
 from app.config import DATA_DIR, EMBEDDING_MODEL, GEMINI_API_KEY, GEMINI_MODEL
-from app.ingestion.github_fetcher import fetch_github_repo
+from app.ingestion.github_fetcher import fetch_repository_files
 from app.rag.vector_store import CodeVectorStore
 
 app = FastAPI(title="RepoMind AI", version="1.2.0")
@@ -165,14 +165,17 @@ def ingest_repository(payload: IngestRequest) -> Dict[str, Any]:
     if not clean_url:
         raise HTTPException(status_code=400, detail="Repository URL cannot be empty")
     try:
-        repo_data = fetch_github_repo(clean_url, max_files=payload.max_files)
-        repo_slug = repo_data.get("repo_slug") or clean_url.rstrip("/").split("/")[-1].replace(".git", "")
+        repo_data = fetch_repository_files(clean_url, max_files=payload.max_files)
+        owner = str(repo_data.get("owner") or "").strip()
+        repo = str(repo_data.get("repo") or "").strip()
+        fallback_slug = clean_url.rstrip("/").split("/")[-1].replace(".git", "")
+        repo_slug = f"{owner}_{repo}".strip("_") if (owner or repo) else fallback_slug
         files = repo_data.get("files", [])
         chunk_count = store.index_files(files, repo_slug=repo_slug)
         return {
             "repo_slug": repo_slug,
             "branch": repo_data.get("branch", "main"),
-            "file_count": len(files),
+            "file_count": repo_data.get("file_count", len(files)),
             "chunk_count": chunk_count,
             "languages": repo_data.get("languages", {}),
         }
