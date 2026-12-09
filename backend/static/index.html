@@ -136,16 +136,40 @@
       overflow-wrap: anywhere;
     }
 
-    .alien-modes {
+    .header-controls {
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
       width: 100%;
     }
 
     @media (min-width: 768px) {
       .container { padding: 22px 20px; }
-      .alien-modes { width: auto; max-width: 740px; }
+      .header-controls { width: auto; max-width: 760px; }
+    }
+
+    .sound-btn {
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--omni-green);
+      border: 1px solid rgba(57, 255, 20, 0.45);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sound-btn.muted {
+      color: var(--text-muted);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .alien-modes {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      width: 100%;
     }
 
     .alien-pill {
@@ -567,7 +591,7 @@
         color: #111827 !important;
         padding-bottom: 0 !important;
       }
-      body::before, .transform-flash, .alien-stage, .alien-modes,
+      body::before, .transform-flash, .alien-stage, .header-controls,
       .omnitrix-btn, .grid > .card:first-child, .chase-stage, .btn-pdf {
         display: none !important;
       }
@@ -603,17 +627,20 @@
         </div>
       </div>
 
-      <div class="alien-modes" id="alienPills">
-        <div class="alien-pill active" data-mode="0">🔥 Heatblast</div>
-        <div class="alien-pill" data-mode="1">🐾 Wildmutt</div>
-        <div class="alien-pill" data-mode="2">💎 Diamondhead</div>
-        <div class="alien-pill" data-mode="3">⚡ XLR8</div>
-        <div class="alien-pill" data-mode="4">🧠 Grey Matter</div>
-        <div class="alien-pill" data-mode="5">💪 Four Arms</div>
-        <div class="alien-pill" data-mode="6">🪲 Stinkfly</div>
-        <div class="alien-pill" data-mode="7">🐟 Ripjaws</div>
-        <div class="alien-pill" data-mode="8">⚙️ Upgrade</div>
-        <div class="alien-pill" data-mode="9">👻 Ghostfreak</div>
+      <div class="header-controls">
+        <button class="sound-btn" id="soundToggleBtn" type="button" title="Toggle Cinema Sound Effects">🔊 Sound: ON</button>
+        <div class="alien-modes" id="alienPills">
+          <div class="alien-pill active" data-mode="0">🔥 Heatblast</div>
+          <div class="alien-pill" data-mode="1">🐾 Wildmutt</div>
+          <div class="alien-pill" data-mode="2">💎 Diamondhead</div>
+          <div class="alien-pill" data-mode="3">⚡ XLR8</div>
+          <div class="alien-pill" data-mode="4">🧠 Grey Matter</div>
+          <div class="alien-pill" data-mode="5">💪 Four Arms</div>
+          <div class="alien-pill" data-mode="6">🪲 Stinkfly</div>
+          <div class="alien-pill" data-mode="7">🐟 Ripjaws</div>
+          <div class="alien-pill" data-mode="8">⚙️ Upgrade</div>
+          <div class="alien-pill" data-mode="9">👻 Ghostfreak</div>
+        </div>
       </div>
     </header>
 
@@ -781,6 +808,7 @@
     const alienTitle = document.getElementById("alienTitle");
     const alienDesc = document.getElementById("alienDesc");
     const pills = document.querySelectorAll(".alien-pill");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
     const chaseStage = document.getElementById("chaseStage");
     const chaseStatus = document.getElementById("chaseStatus");
     const hopperStatus = document.getElementById("hopperStatus");
@@ -791,6 +819,85 @@
     const followupCard = document.getElementById("followupCard");
     const followupList = document.getElementById("followupList");
     const citationList = document.getElementById("citationList");
+
+    let soundEnabled = true;
+    let audioCtx = null;
+    let beatTimer = null;
+
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.12, type = "sine", delay = 0, gainPeak = 0.08) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playTransformSound() {
+      playTone(320, 0.09, "sawtooth", 0, 0.06);
+      playTone(540, 0.09, "square", 0.07, 0.05);
+      playTone(820, 0.16, "triangle", 0.14, 0.08);
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 0.1, "triangle", 0, 0.08);
+      playTone(659.25, 0.1, "triangle", 0.09, 0.08);
+      playTone(783.99, 0.18, "triangle", 0.18, 0.09);
+    }
+
+    function playErrorSound() {
+      playTone(220, 0.16, "sawtooth", 0, 0.07);
+      playTone(155, 0.22, "sawtooth", 0.14, 0.07);
+    }
+
+    function startDanceBeat() {
+      stopDanceBeat();
+      if (!soundEnabled) return;
+      const notes = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 440.0, 349.23];
+      let step = 0;
+      beatTimer = setInterval(() => {
+        if (!soundEnabled) return;
+        playTone(notes[step % notes.length], 0.11, "triangle", 0, 0.05);
+        step += 1;
+      }, 280);
+    }
+
+    function stopDanceBeat() {
+      if (beatTimer) {
+        clearInterval(beatTimer);
+        beatTimer = null;
+      }
+    }
+
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.textContent = soundEnabled ? "🔊 Sound: ON" : "🔇 Sound: MUTED";
+      soundToggleBtn.classList.toggle("muted", !soundEnabled);
+      if (soundEnabled) {
+        playTone(600, 0.1, "sine", 0, 0.08);
+      } else {
+        stopDanceBeat();
+      }
+    });
 
     const alienForms = [
       {
@@ -907,7 +1014,7 @@
 
     let modeIdx = 0;
 
-    function setAlienMode(index) {
+    function setAlienMode(index, withSound = true) {
       modeIdx = ((index % alienForms.length) + alienForms.length) % alienForms.length;
       const form = alienForms[modeIdx];
       omniDial.classList.remove("transforming");
@@ -920,12 +1027,16 @@
       alienDesc.textContent = form.desc;
       alienArtwork.innerHTML = form.svg;
       pills.forEach((p, idx) => p.classList.toggle("active", idx === modeIdx));
+      if (withSound) playTransformSound();
     }
 
-    setAlienMode(0);
-    omniDial.addEventListener("click", () => setAlienMode(modeIdx + 1));
-    pills.forEach((pill, idx) => pill.addEventListener("click", () => setAlienMode(idx)));
-    document.getElementById("pdfBtn").addEventListener("click", () => window.print());
+    setAlienMode(0, false);
+    omniDial.addEventListener("click", () => setAlienMode(modeIdx + 1, true));
+    pills.forEach((pill, idx) => pill.addEventListener("click", () => setAlienMode(idx, true)));
+    document.getElementById("pdfBtn").addEventListener("click", () => {
+      playTone(700, 0.09, "sine", 0, 0.07);
+      window.print();
+    });
 
     function escapeHtml(str) {
       return String(str)
@@ -1011,20 +1122,28 @@
       hopperStatus.textContent = hopperMsg;
       statusPill.textContent = "Running...";
       citationList.innerHTML = "";
+      startDanceBeat();
     }
 
-    function stopChase(chaseMsg, hopperMsg, pill = "200 OK") {
+    function stopChase(chaseMsg, hopperMsg, pill = "200 OK", isError = false) {
+      stopDanceBeat();
       chaseStage.classList.remove("chase-active");
       chaseStatus.textContent = chaseMsg;
       hopperStatus.textContent = hopperMsg;
       statusPill.textContent = pill;
+      if (isError) {
+        playErrorSound();
+      } else {
+        playSuccessSound();
+      }
     }
 
     document.getElementById("ingestBtn").addEventListener("click", async () => {
-      setAlienMode(3);
+      setAlienMode(3, true);
       const repo_url = document.getElementById("repoUrl").value.trim();
       if (!repo_url) {
         outputBox.innerHTML = "<p>⚠️ Please enter a public GitHub repository URL first.</p>";
+        playErrorSound();
         return;
       }
       diagramCard.style.display = "none";
@@ -1047,16 +1166,17 @@
         stopChase("🧀 Jerry saved all chunks!", "🕺 Mr. Bean celebrating!");
       } catch (err) {
         outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
-        stopChase("💥 Ingest error!", "🕺 Mr. Bean paused", "Error");
+        stopChase("💥 Ingest error!", "🕺 Mr. Bean paused", "Error", true);
       }
     });
 
     document.getElementById("queryBtn").addEventListener("click", async () => {
-      setAlienMode(4);
+      setAlienMode(4, true);
       const repo_slug = document.getElementById("repoSlug").value.trim();
       const question = document.getElementById("questionInput").value.trim();
       if (!repo_slug || !question) {
         outputBox.innerHTML = "<p>⚠️ Enter Repo Slug and question first.</p>";
+        playErrorSound();
         return;
       }
       startChase("🐱 Tom & Grey Matter working!", "🕺 Mr. Bean groove mode!");
@@ -1076,16 +1196,17 @@
         stopChase("🧀 Ready! Tap Save PDF anytime.", "🕺 Mr. Bean dancing!");
       } catch (err) {
         outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
-        stopChase("💥 Query failed!", "🕺 Mr. Bean retry", "Error");
+        stopChase("💥 Query failed!", "🕺 Mr. Bean retry", "Error", true);
       }
     });
 
     document.getElementById("reviewBtn").addEventListener("click", async () => {
-      setAlienMode(9);
+      setAlienMode(9, true);
       const repo_slug = document.getElementById("repoSlug").value.trim();
       const focus = document.getElementById("focusInput").value.trim() || "bugs, edge cases, security";
       if (!repo_slug) {
         outputBox.innerHTML = "<p>⚠️ Enter Repo Slug first.</p>";
+        playErrorSound();
         return;
       }
       diagramCard.style.display = "none";
@@ -1105,7 +1226,7 @@
         stopChase("🧀 Review complete!", "🕺 Mr. Bean dancing!");
       } catch (err) {
         outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
-        stopChase("💥 Review error!", "🕺 Mr. Bean retry", "Error");
+        stopChase("💥 Review error!", "🕺 Mr. Bean retry", "Error", true);
       }
     });
   </script>
