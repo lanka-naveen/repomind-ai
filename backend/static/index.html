@@ -233,6 +233,18 @@
       margin-top: 2px;
     }
 
+    .proverb-box {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(5, 10, 18, 0.78);
+      border-left: 3px solid var(--chase-amber);
+      color: #fde68a;
+      font-size: 0.78rem;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+    }
+
     .crew-strip {
       display: flex;
       align-items: center;
@@ -650,6 +662,7 @@
         <div class="alien-meta">
           <h3 id="alienTitle">Heatblast — Pyronite</h3>
           <p id="alienDesc">Ignites deep architectural insights across repository files.</p>
+          <div class="proverb-box" id="proverbBox" title="Tap for another random proverb!"></div>
         </div>
       </div>
 
@@ -807,6 +820,7 @@
     const alienArtwork = document.getElementById("alienArtwork");
     const alienTitle = document.getElementById("alienTitle");
     const alienDesc = document.getElementById("alienDesc");
+    const proverbBox = document.getElementById("proverbBox");
     const pills = document.querySelectorAll(".alien-pill");
     const soundToggleBtn = document.getElementById("soundToggleBtn");
     const chaseStage = document.getElementById("chaseStage");
@@ -819,6 +833,28 @@
     const followupCard = document.getElementById("followupCard");
     const followupList = document.getElementById("followupList");
     const citationList = document.getElementById("citationList");
+
+    const proverbs = [
+      "“Measure twice, cut once.” — Clean architecture saves hours of debugging.",
+      "“Little drops make a mighty ocean.” — Small, clear functions scale best.",
+      "“A stitch in time saves nine.” — Catching edge cases early prevents big bugs.",
+      "“To infinity and beyond!” — Good code stays modular and ready to grow.",
+      "“Slow and steady wins the race.” — Reliable error handling beats rushed hacks.",
+      "“Knowledge is power.” — Reading the flow makes every fix sharper.",
+      "“Simplicity is the soul of efficiency.” — Keep interfaces clean and obvious.",
+      "“Every cloud has a silver lining.” — Even a stack trace points straight to the root cause."
+    ];
+
+    let lastProverbIdx = -1;
+
+    function showRandomProverb() {
+      let idx = Math.floor(Math.random() * proverbs.length);
+      if (proverbs.length > 1 && idx === lastProverbIdx) {
+        idx = (idx + 1) % proverbs.length;
+      }
+      lastProverbIdx = idx;
+      proverbBox.textContent = `💬 ${proverbs[idx]}`;
+    }
 
     let soundEnabled = true;
     let audioCtx = null;
@@ -1027,12 +1063,17 @@
       alienDesc.textContent = form.desc;
       alienArtwork.innerHTML = form.svg;
       pills.forEach((p, idx) => p.classList.toggle("active", idx === modeIdx));
+      showRandomProverb();
       if (withSound) playTransformSound();
     }
 
     setAlienMode(0, false);
     omniDial.addEventListener("click", () => setAlienMode(modeIdx + 1, true));
     pills.forEach((pill, idx) => pill.addEventListener("click", () => setAlienMode(idx, true)));
+    proverbBox.addEventListener("click", () => {
+      showRandomProverb();
+      playTone(680, 0.07, "sine", 0, 0.06);
+    });
     document.getElementById("pdfBtn").addEventListener("click", () => {
       playTone(700, 0.09, "sine", 0, 0.07);
       window.print();
@@ -1117,6 +1158,7 @@
     }
 
     function startChase(chaseMsg, hopperMsg) {
+      showRandomProverb();
       chaseStage.classList.add("chase-active");
       chaseStatus.textContent = chaseMsg;
       hopperStatus.textContent = hopperMsg;
