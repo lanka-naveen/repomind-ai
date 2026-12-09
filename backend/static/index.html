@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RepoMind AI — Omnitrix Cinema Edition</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <style>
     :root {
       --bg-dark: #060911;
@@ -27,7 +28,7 @@
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 104px;
+      padding-bottom: 108px;
     }
 
     body::before {
@@ -68,7 +69,7 @@
 
     .container {
       width: 100%;
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 14px;
       position: relative;
@@ -146,7 +147,14 @@
 
     @media (min-width: 768px) {
       .container { padding: 22px 20px; }
-      .header-controls { width: auto; max-width: 760px; }
+      .header-controls { width: auto; max-width: 780px; }
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .sound-btn {
@@ -208,7 +216,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      flex: 1 1 250px;
+      flex: 1 1 260px;
     }
 
     .alien-svg-wrap {
@@ -262,6 +270,7 @@
       padding: 6px 10px;
       font-size: 0.74rem;
       color: var(--omni-cyan);
+      cursor: pointer;
     }
 
     .bean-dancer {
@@ -359,6 +368,24 @@
       resize: vertical;
     }
 
+    .recent-wrap {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .recent-chip {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(0, 245, 212, 0.3);
+      color: var(--omni-cyan);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
     .btn-row {
       display: flex;
       gap: 10px;
@@ -373,7 +400,7 @@
       border: none;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
 
@@ -392,14 +419,19 @@
       color: #1c0d02;
     }
 
-    .btn-pdf {
+    .btn-viva {
+      background: linear-gradient(135deg, #a855f7, #6366f1);
+      color: #ffffff;
+    }
+
+    .btn-mini {
       background: rgba(15, 23, 42, 0.95);
       color: var(--omni-cyan);
       border: 1px solid rgba(0, 245, 212, 0.45);
-      min-height: 36px;
-      padding: 6px 12px;
+      min-height: 34px;
+      padding: 6px 10px;
       border-radius: 10px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -443,10 +475,18 @@
       padding: 12px 14px;
     }
 
+    .section-subcard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
     .section-subcard h3 {
       font-size: 0.92rem;
       color: var(--omni-cyan);
-      margin-bottom: 8px;
     }
 
     .diagram-pre {
@@ -460,6 +500,16 @@
       line-height: 1.45;
       overflow-x: auto;
       white-space: pre;
+    }
+
+    .mermaid-wrap {
+      margin-top: 10px;
+      background: #07111d;
+      border: 1px solid rgba(0, 245, 212, 0.25);
+      border-radius: 10px;
+      padding: 10px;
+      overflow-x: auto;
+      display: none;
     }
 
     .followup-item {
@@ -604,7 +654,7 @@
         padding-bottom: 0 !important;
       }
       body::before, .transform-flash, .alien-stage, .header-controls,
-      .omnitrix-btn, .grid > .card:first-child, .chase-stage, .btn-pdf {
+      .omnitrix-btn, .grid > .card:first-child, .chase-stage, .btn-mini {
         display: none !important;
       }
       .grid { grid-template-columns: 1fr !important; }
@@ -640,7 +690,10 @@
       </div>
 
       <div class="header-controls">
-        <button class="sound-btn" id="soundToggleBtn" type="button" title="Toggle Cinema Sound Effects">🔊 Sound: ON</button>
+        <div class="top-actions">
+          <button class="sound-btn" id="proverbLangBtn" type="button" title="Switch Proverbs Language">🌐 Proverbs: EN + TELUGU</button>
+          <button class="sound-btn" id="soundToggleBtn" type="button" title="Toggle Cinema Sound Effects">🔊 Sound: ON</button>
+        </div>
         <div class="alien-modes" id="alienPills">
           <div class="alien-pill active" data-mode="0">🔥 Heatblast</div>
           <div class="alien-pill" data-mode="1">🐾 Wildmutt</div>
@@ -667,7 +720,7 @@
       </div>
 
       <div class="crew-strip">
-        <div class="crew-badge" title="Toy Story — Woody">
+        <div class="crew-badge" id="woodyBadge" title="Tap Woody for Sheriff Jingle!">
           <svg width="34" height="38" viewBox="0 0 90 100">
             <ellipse cx="45" cy="20" rx="28" ry="8" fill="#b45309" stroke="#451a03" stroke-width="2.5"/>
             <path d="M26 18 Q45 4 64 18 Z" fill="#d97706" stroke="#451a03" stroke-width="2.5"/>
@@ -684,7 +737,7 @@
           </div>
         </div>
 
-        <div class="crew-badge" title="Toy Story — Buzz Lightyear">
+        <div class="crew-badge" id="buzzBadge" title="Tap Buzz for Space Ranger Jingle!">
           <svg width="36" height="38" viewBox="0 0 100 100">
             <polygon points="10,64 26,48 26,74" fill="#22c55e" stroke="#052e16" stroke-width="2"/>
             <polygon points="90,64 74,48 74,74" fill="#a855f7" stroke="#3b0764" stroke-width="2"/>
@@ -702,7 +755,7 @@
           </div>
         </div>
 
-        <div class="crew-badge" title="Mr. Bean Dancing">
+        <div class="crew-badge" id="beanBadge" title="Mr. Bean Dancing!">
           <svg class="bean-dancer" width="36" height="42" viewBox="0 0 90 105">
             <g class="bean-arms">
               <line x1="28" y1="48" x2="10" y2="30" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
@@ -735,6 +788,11 @@
         <label for="repoUrl">GitHub Repository URL</label>
         <input id="repoUrl" type="text" value="" placeholder="Paste any public GitHub repo URL" autocomplete="off" />
 
+        <div class="recent-wrap" id="recentReposWrap" style="display:none;">
+          <span style="font-size:0.72rem;color:#94a3b8;">Recent:</span>
+          <div id="recentReposList" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        </div>
+
         <div class="btn-row">
           <button class="action-btn btn-ingest" id="ingestBtn">⚡ XLR8 Ingest Repo</button>
         </div>
@@ -742,7 +800,7 @@
         <label for="repoSlug">Repository Slug</label>
         <input id="repoSlug" type="text" value="" placeholder="Auto-filled after ingest (e.g., owner_repo)" autocomplete="off" />
 
-        <label for="questionInput">Ask Grey Matter About Your Code</label>
+        <label for="questionInput">Ask Grey Matter About Your Code (Ctrl + Enter)</label>
         <textarea id="questionInput" placeholder="Ask about architecture, flow, functions, or logic..."></textarea>
 
         <label for="focusInput">Grasshopper Review Focus</label>
@@ -752,13 +810,18 @@
           <button class="action-btn btn-query" id="queryBtn">🧠 Ask Grey Matter</button>
           <button class="action-btn btn-review" id="reviewBtn">🦗 Grasshopper Review</button>
         </div>
+        <div class="btn-row">
+          <button class="action-btn btn-viva" id="vivaBtn">🎯 Interview Viva Prep</button>
+        </div>
       </div>
 
       <div class="card" id="printableReport">
         <h2>
           <span>2. Cinema Intelligence Output</span>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button class="btn-pdf" id="pdfBtn" type="button" title="Save or Print as PDF">📄 Save PDF</button>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button class="btn-mini" id="copyMdBtn" type="button" title="Copy report as Markdown">📋 Copy MD</button>
+            <button class="btn-mini" id="dlMdBtn" type="button" title="Download report as Markdown file">⬇️ .md</button>
+            <button class="btn-mini" id="pdfBtn" type="button" title="Save or Print as PDF">📄 Save PDF</button>
             <span class="badge" id="statusPill">Idle</span>
           </div>
         </h2>
@@ -766,8 +829,12 @@
         <div class="output-box" id="outputBox">Ready! Paste a GitHub repository URL, click <b>XLR8 Ingest Repo</b>, and then <b>Ask Grey Matter</b> for answer, architecture diagram, and follow-up Q&amp;A.</div>
 
         <div class="section-subcard" id="diagramCard" style="display:none;">
-          <h3>📐 Architecture Flow Diagram</h3>
+          <div class="section-subcard-head">
+            <h3>📐 Architecture Flow Diagram</h3>
+            <button class="btn-mini" id="toggleMermaidBtn" type="button">🔀 Visual View</button>
+          </div>
           <pre class="diagram-pre" id="diagramBox"></pre>
+          <div class="mermaid-wrap" id="mermaidWrap"></div>
         </div>
 
         <div class="section-subcard" id="followupCard" style="display:none;">
@@ -814,6 +881,10 @@
   </div>
 
   <script>
+    if (window.mermaid) {
+      mermaid.initialize({ startOnLoad: false, theme: "dark" });
+    }
+
     const omniDial = document.getElementById("omniDial");
     const transformFlash = document.getElementById("transformFlash");
     const alienSubtitle = document.getElementById("alienSubtitle");
@@ -821,6 +892,7 @@
     const alienTitle = document.getElementById("alienTitle");
     const alienDesc = document.getElementById("alienDesc");
     const proverbBox = document.getElementById("proverbBox");
+    const proverbLangBtn = document.getElementById("proverbLangBtn");
     const pills = document.querySelectorAll(".alien-pill");
     const soundToggleBtn = document.getElementById("soundToggleBtn");
     const chaseStage = document.getElementById("chaseStage");
@@ -830,31 +902,65 @@
     const outputBox = document.getElementById("outputBox");
     const diagramCard = document.getElementById("diagramCard");
     const diagramBox = document.getElementById("diagramBox");
+    const mermaidWrap = document.getElementById("mermaidWrap");
+    const toggleMermaidBtn = document.getElementById("toggleMermaidBtn");
     const followupCard = document.getElementById("followupCard");
     const followupList = document.getElementById("followupList");
     const citationList = document.getElementById("citationList");
+    const recentReposWrap = document.getElementById("recentReposWrap");
+    const recentReposList = document.getElementById("recentReposList");
 
-    const proverbs = [
+    let lastMarkdownExport = "";
+    let showVisualMermaid = false;
+    let proverbLangMode = "both"; // "both" | "en" | "te"
+
+    const proverbsEn = [
       "“Measure twice, cut once.” — Clean architecture saves hours of debugging.",
       "“Little drops make a mighty ocean.” — Small, clear functions scale best.",
       "“A stitch in time saves nine.” — Catching edge cases early prevents big bugs.",
-      "“To infinity and beyond!” — Good code stays modular and ready to grow.",
-      "“Slow and steady wins the race.” — Reliable error handling beats rushed hacks.",
-      "“Knowledge is power.” — Reading the flow makes every fix sharper.",
-      "“Simplicity is the soul of efficiency.” — Keep interfaces clean and obvious.",
-      "“Every cloud has a silver lining.” — Even a stack trace points straight to the root cause."
+      "“To infinity and beyond!” — Modular code scales without friction.",
+      "“Simplicity is the soul of efficiency.” — Keep interfaces clean and obvious."
+    ];
+
+    const proverbsTe = [
+      "“అమ్మకు అమ్మే కానీ, ఆలోచనకు మించి కోడ్ లేదు.” — ముందు flow అర్థం చేసుకుని రాయి.",
+      "“చినుకులు చినుకులు కలిస్తేనే మహాసముద్రం.” — చిన్న clear functions పెద్ద system నిలబెడతాయి.",
+      "“ముందు చూపుతో వేసిన అడుగు వెనుక కష్టం తప్పిస్తుంది.” — Edge cases ముందే handle చేయి.",
+      "“ఆలస్యం అమృతం విషం.” — Error handling & retries time కాపాడతాయి."
     ];
 
     let lastProverbIdx = -1;
 
+    function getActiveProverbPool() {
+      if (proverbLangMode === "en") return proverbsEn;
+      if (proverbLangMode === "te") return proverbsTe;
+      return [...proverbsEn, ...proverbsTe];
+    }
+
     function showRandomProverb() {
-      let idx = Math.floor(Math.random() * proverbs.length);
-      if (proverbs.length > 1 && idx === lastProverbIdx) {
-        idx = (idx + 1) % proverbs.length;
+      const pool = getActiveProverbPool();
+      let idx = Math.floor(Math.random() * pool.length);
+      if (pool.length > 1 && idx === lastProverbIdx) {
+        idx = (idx + 1) % pool.length;
       }
       lastProverbIdx = idx;
-      proverbBox.textContent = `💬 ${proverbs[idx]}`;
+      proverbBox.textContent = `💬 ${pool[idx]}`;
     }
+
+    proverbLangBtn.addEventListener("click", () => {
+      if (proverbLangMode === "both") {
+        proverbLangMode = "te";
+        proverbLangBtn.textContent = "🌐 Proverbs: TELUGU";
+      } else if (proverbLangMode === "te") {
+        proverbLangMode = "en";
+        proverbLangBtn.textContent = "🌐 Proverbs: ENGLISH";
+      } else {
+        proverbLangMode = "both";
+        proverbLangBtn.textContent = "🌐 Proverbs: EN + TELUGU";
+      }
+      showRandomProverb();
+      playTone(640, 0.08, "sine", 0, 0.06);
+    });
 
     let soundEnabled = true;
     let audioCtx = null;
@@ -904,6 +1010,30 @@
       playTone(220, 0.16, "sawtooth", 0, 0.07);
       playTone(155, 0.22, "sawtooth", 0.14, 0.07);
     }
+
+    function playWoodyJingle() {
+      playTone(440, 0.1, "triangle", 0, 0.07);
+      playTone(554.37, 0.1, "triangle", 0.09, 0.07);
+      playTone(659.25, 0.14, "triangle", 0.18, 0.08);
+    }
+
+    function playBuzzJingle() {
+      playTone(587.33, 0.09, "sawtooth", 0, 0.05);
+      playTone(880, 0.18, "sine", 0.08, 0.08);
+    }
+
+    document.getElementById("woodyBadge").addEventListener("click", () => {
+      playWoodyJingle();
+      showRandomProverb();
+    });
+    document.getElementById("buzzBadge").addEventListener("click", () => {
+      playBuzzJingle();
+      showRandomProverb();
+    });
+    document.getElementById("beanBadge").addEventListener("click", () => {
+      playTone(392, 0.1, "triangle", 0, 0.07);
+      playTone(493.88, 0.12, "triangle", 0.09, 0.07);
+    });
 
     function startDanceBeat() {
       stopDanceBeat();
@@ -1074,10 +1204,44 @@
       showRandomProverb();
       playTone(680, 0.07, "sine", 0, 0.06);
     });
-    document.getElementById("pdfBtn").addEventListener("click", () => {
-      playTone(700, 0.09, "sine", 0, 0.07);
-      window.print();
-    });
+
+    function saveRecentRepo(slug, url) {
+      if (!slug) return;
+      try {
+        const key = "repomind_recent_repos_v1";
+        const existing = JSON.parse(localStorage.getItem(key) || "[]");
+        const filtered = existing.filter((x) => x.slug !== slug);
+        filtered.unshift({ slug, url: url || "" });
+        const sliced = filtered.slice(0, 5);
+        localStorage.setItem(key, JSON.stringify(sliced));
+        renderRecentRepos(sliced);
+      } catch (_) {}
+    }
+
+    function renderRecentRepos(items) {
+      recentReposList.innerHTML = "";
+      if (!Array.isArray(items) || items.length === 0) {
+        recentReposWrap.style.display = "none";
+        return;
+      }
+      items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "recent-chip";
+        btn.textContent = item.slug;
+        btn.addEventListener("click", () => {
+          document.getElementById("repoSlug").value = item.slug;
+          if (item.url) document.getElementById("repoUrl").value = item.url;
+          playTone(620, 0.07, "sine", 0, 0.06);
+        });
+        recentReposList.appendChild(btn);
+      });
+      recentReposWrap.style.display = "flex";
+    }
+
+    try {
+      renderRecentRepos(JSON.parse(localStorage.getItem("repomind_recent_repos_v1") || "[]"));
+    } catch (_) {}
 
     function escapeHtml(str) {
       return String(str)
@@ -1108,14 +1272,60 @@
       return html;
     }
 
+    function buildMermaidFromAscii(asciiText) {
+      const lines = (asciiText || "")
+        .split("\n")
+        .map((l) => l.replace(/[│▼─►+\-|]/g, " ").trim())
+        .filter((l) => l.length > 2 && !/^[▲v<>]+$/i.test(l));
+      const nodes = lines.slice(0, 6).map((txt, i) => {
+        const clean = txt.replace(/[^a-zA-Z0-9 _()./:-]/g, "").slice(0, 36);
+        return `N${i}["${clean || "Step " + (i + 1)}"]`;
+      });
+      if (nodes.length < 2) return "";
+      const edges = [];
+      for (let i = 0; i < nodes.length - 1; i++) {
+        edges.push(`  N${i} --> N${i + 1}`);
+      }
+      return `flowchart TD\n  ${nodes.join("\n  ")}\n${edges.join("\n")}`;
+    }
+
+    async function renderMermaidIfOpen(asciiText) {
+      if (!showVisualMermaid || !window.mermaid || !asciiText.trim()) {
+        mermaidWrap.style.display = "none";
+        return;
+      }
+      const graphCode = buildMermaidFromAscii(asciiText);
+      if (!graphCode) {
+        mermaidWrap.style.display = "none";
+        return;
+      }
+      try {
+        const id = "mmd_" + Date.now();
+        const { svg } = await mermaid.render(id, graphCode);
+        mermaidWrap.innerHTML = svg;
+        mermaidWrap.style.display = "block";
+      } catch (_) {
+        mermaidWrap.style.display = "none";
+      }
+    }
+
     function renderDiagram(diagramText) {
       if (diagramText && diagramText.trim()) {
         diagramBox.textContent = diagramText.trim();
         diagramCard.style.display = "block";
+        renderMermaidIfOpen(diagramText.trim());
       } else {
         diagramCard.style.display = "none";
+        mermaidWrap.style.display = "none";
       }
     }
+
+    toggleMermaidBtn.addEventListener("click", () => {
+      showVisualMermaid = !showVisualMermaid;
+      toggleMermaidBtn.textContent = showVisualMermaid ? "📝 ASCII View" : "🔀 Visual View";
+      renderMermaidIfOpen(diagramBox.textContent || "");
+      playTone(720, 0.08, "sine", 0, 0.06);
+    });
 
     function renderFollowups(items) {
       followupList.innerHTML = "";
@@ -1157,6 +1367,50 @@
       });
     }
 
+    function updateMarkdownExport(title, mainMd, diagramStr, followupsArr) {
+      const slug = document.getElementById("repoSlug").value.trim() || "repository";
+      let md = `# RepoMind AI — ${title} (${slug})\n\n${mainMd || ""}\n`;
+      if (diagramStr && diagramStr.trim()) {
+        md += `\n## Architecture Flow Diagram\n\`\`\`text\n${diagramStr.trim()}\n\`\`\`\n`;
+      }
+      if (Array.isArray(followupsArr) && followupsArr.length > 0) {
+        md += `\n## Follow-Up Questions & Answers\n`;
+        followupsArr.forEach((qa) => {
+          md += `\n- **Q:** ${qa.question || ""}\n  - **A:** ${qa.answer || ""}\n`;
+        });
+      }
+      lastMarkdownExport = md.trim();
+    }
+
+    document.getElementById("copyMdBtn").addEventListener("click", async () => {
+      const fallbackText = lastMarkdownExport || outputBox.innerText.trim();
+      try {
+        await navigator.clipboard.writeText(fallbackText);
+        playSuccessSound();
+        statusPill.textContent = "Copied MD";
+      } catch (_) {
+        playErrorSound();
+      }
+    });
+
+    document.getElementById("dlMdBtn").addEventListener("click", () => {
+      const slug = document.getElementById("repoSlug").value.trim() || "repomind-report";
+      const content = lastMarkdownExport || outputBox.innerText.trim();
+      const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${slug}-repomind.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+      playTone(760, 0.1, "triangle", 0, 0.07);
+    });
+
+    document.getElementById("pdfBtn").addEventListener("click", () => {
+      playTone(700, 0.09, "sine", 0, 0.07);
+      window.print();
+    });
+
     function startChase(chaseMsg, hopperMsg) {
       showRandomProverb();
       chaseStage.classList.add("chase-active");
@@ -1180,7 +1434,27 @@
       }
     }
 
-    document.getElementById("ingestBtn").addEventListener("click", async () => {
+    async function autoReingestIfNeeded(errMsg) {
+      const repo_url = document.getElementById("repoUrl").value.trim();
+      if (!repo_url || !/index not found/i.test(String(errMsg || ""))) {
+        return false;
+      }
+      outputBox.innerHTML = "<p>⚡ Spin-down recovery: Auto-ingesting repository again...</p>";
+      const res = await fetch("/ingest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ repo_url, max_files: 40 })
+      });
+      const data = await res.json();
+      if (!res.ok) return false;
+      if (data.repo_slug) {
+        document.getElementById("repoSlug").value = data.repo_slug;
+        saveRecentRepo(data.repo_slug, repo_url);
+      }
+      return true;
+    }
+
+    async function runIngestFlow() {
       setAlienMode(3, true);
       const repo_url = document.getElementById("repoUrl").value.trim();
       if (!repo_url) {
@@ -1201,29 +1475,33 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Ingest failed");
         document.getElementById("repoSlug").value = data.repo_slug;
-        outputBox.innerHTML =
-          `<h3>✅ Repository Indexed</h3>` +
-          `<p><b>Repo Slug:</b> <code>${escapeHtml(data.repo_slug)}</code></p>` +
-          `<p><b>Branch:</b> ${escapeHtml(data.branch)} • <b>Files:</b> ${data.file_count} • <b>Chunks:</b> ${data.chunk_count}</p>`;
+        saveRecentRepo(data.repo_slug, repo_url);
+        const summaryText =
+          `✅ Repository Indexed\n\n` +
+          `- **Repo Slug:** \`${data.repo_slug}\`\n` +
+          `- **Branch:** ${data.branch} • **Files:** ${data.file_count} • **Chunks:** ${data.chunk_count}`;
+        outputBox.innerHTML = formatMarkdownLite(summaryText);
+        updateMarkdownExport("Ingest Summary", summaryText, "", []);
         stopChase("🧀 Jerry saved all chunks!", "🕺 Mr. Bean celebrating!");
       } catch (err) {
         outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
         stopChase("💥 Ingest error!", "🕺 Mr. Bean paused", "Error", true);
       }
-    });
+    }
 
-    document.getElementById("queryBtn").addEventListener("click", async () => {
-      setAlienMode(4, true);
+    async function runQueryFlow(customQuestion = null, alienIndex = 4, label = "Query") {
+      setAlienMode(alienIndex, true);
       const repo_slug = document.getElementById("repoSlug").value.trim();
-      const question = document.getElementById("questionInput").value.trim();
+      const question = (customQuestion ?? document.getElementById("questionInput").value).trim();
       if (!repo_slug || !question) {
         outputBox.innerHTML = "<p>⚠️ Enter Repo Slug and question first.</p>";
         playErrorSound();
         return;
       }
       startChase("🐱 Tom & Grey Matter working!", "🕺 Mr. Bean groove mode!");
-      outputBox.innerHTML = "<p>🧠 Grey Matter building answer, diagram & follow-ups...</p>";
-      try {
+      outputBox.innerHTML = "<p>🧠 Building answer, diagram & follow-ups...</p>";
+
+      const executeQuery = async () => {
         const res = await fetch("/query", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1231,14 +1509,47 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Query failed");
-        outputBox.innerHTML = formatMarkdownLite(data.answer || "");
-        renderDiagram(data.architecture_diagram || "");
-        renderFollowups(data.follow_up_qa || []);
+        return data;
+      };
+
+      try {
+        let data;
+        try {
+          data = await executeQuery();
+        } catch (firstErr) {
+          const recovered = await autoReingestIfNeeded(firstErr.message);
+          if (!recovered) throw firstErr;
+          data = await executeQuery();
+        }
+        const ans = data.answer || "";
+        const diag = data.architecture_diagram || "";
+        const fups = data.follow_up_qa || [];
+        outputBox.innerHTML = formatMarkdownLite(ans);
+        renderDiagram(diag);
+        renderFollowups(fups);
         renderCitations(data.sources || []);
+        updateMarkdownExport(label, ans, diag, fups);
+        saveRecentRepo(document.getElementById("repoSlug").value.trim() || repo_slug, document.getElementById("repoUrl").value.trim());
         stopChase("🧀 Ready! Tap Save PDF anytime.", "🕺 Mr. Bean dancing!");
       } catch (err) {
         outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
         stopChase("💥 Query failed!", "🕺 Mr. Bean retry", "Error", true);
+      }
+    }
+
+    document.getElementById("ingestBtn").addEventListener("click", runIngestFlow);
+    document.getElementById("queryBtn").addEventListener("click", () => runQueryFlow(null, 4, "Architecture & Q&A"));
+
+    document.getElementById("vivaBtn").addEventListener("click", () => {
+      const vivaPrompt =
+        "Act as a senior technical interviewer. Generate 4 high-signal interview questions and clear answers based on this repository's design, key files, trade-offs, and potential improvements.";
+      runQueryFlow(vivaPrompt, 2, "Interview Viva Prep");
+    });
+
+    document.getElementById("questionInput").addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        runQueryFlow(null, 4, "Architecture & Q&A");
       }
     });
 
@@ -1255,7 +1566,8 @@
       followupCard.style.display = "none";
       startChase("🐱 Tom hunting bugs!", "🕺 Mr. Bean bug dance!");
       outputBox.innerHTML = "<p>👻 Ghostfreak scanning code for bugs & edge cases...</p>";
-      try {
+
+      const executeReview = async () => {
         const res = await fetch("/review", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1263,8 +1575,23 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Review failed");
-        outputBox.innerHTML = formatMarkdownLite(data.review || "");
+        return data;
+      };
+
+      try {
+        let data;
+        try {
+          data = await executeReview();
+        } catch (firstErr) {
+          const recovered = await autoReingestIfNeeded(firstErr.message);
+          if (!recovered) throw firstErr;
+          data = await executeReview();
+        }
+        const rev = data.review || "";
+        outputBox.innerHTML = formatMarkdownLite(rev);
         renderCitations(data.sources || []);
+        updateMarkdownExport("Code Review", rev, "", []);
+        saveRecentRepo(document.getElementById("repoSlug").value.trim() || repo_slug, document.getElementById("repoUrl").value.trim());
         stopChase("🧀 Review complete!", "🕺 Mr. Bean dancing!");
       } catch (err) {
         outputBox.innerHTML = `<p>❌ <b>Error:</b> ${escapeHtml(err.message)}</p>`;
